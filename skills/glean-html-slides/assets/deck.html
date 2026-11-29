@@ -1,0 +1,484 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Make support easier to navigate</title>
+<style>
+  :root {
+    --slide-width: 1600px;
+    --slide-height: 900px;
+    --blue: #1025eb;
+    --paper: #f5f1e9;
+    --card: #fefefe;
+    --ink: #19191c;
+    --muted: #605f54;
+    --lime: #d8fe3f;
+    --deep-blue: #0200a7;
+    --lavender: #dee0fb;
+    --peach: #ffe2d7;
+    --green: #d9f2d8;
+    --baseline: #c1c0a0;
+    --rule: #d7d5ca;
+    --font: "Century Gothic", "Avenir Next", Aptos, "Segoe UI", sans-serif;
+  }
+
+  :root:lang(zh) {
+    --font: "Century Gothic", "Avenir Next", "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+  }
+
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--ink); color: var(--ink); font-family: var(--font); }
+  h1, h2, h3, p, figure, dl, dd, ol, ul { margin: 0; }
+
+  .slide {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    width: var(--slide-width);
+    height: var(--slide-height);
+    padding: 58px 80px 28px;
+    background: var(--paper);
+    overflow: hidden;
+  }
+
+  .slide > header { margin-bottom: 38px; }
+  .slide h2 { font-size: 54px; font-weight: 400; line-height: 1.16; letter-spacing: -.025em; }
+  .accent { display: block; color: var(--blue); }
+  .context { margin-top: 20px; color: var(--muted); font-size: 23px; line-height: 1.35; }
+  .slide-footer {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    margin-top: auto;
+    padding-top: 22px;
+    font-size: 17px;
+    color: var(--muted);
+  }
+  .brand { font-size: 25px; font-weight: 700; letter-spacing: -.055em; color: var(--blue); }
+  .brand img { display: block; max-width: 150px; max-height: 36px; object-fit: contain; }
+  .page { text-align: right; font-variant-numeric: tabular-nums; }
+
+  .hero { background: var(--blue); color: var(--card); }
+  .hero > .brand { align-self: flex-start; font-size: 36px; color: inherit; }
+  .hero > .brand img { max-width: 200px; max-height: 56px; }
+  .hero .hero-copy { margin: auto 0; }
+  .hero h1, .hero h2 { font-size: 92px; font-weight: 700; line-height: 1.05; letter-spacing: -.035em; }
+  .hero .accent, .event { color: var(--lime); }
+  .event { margin-bottom: 26px; font-size: 26px; font-weight: 700; }
+  .subhead { margin-top: 26px; font-size: 37px; line-height: 1.2; }
+  .divider .subhead { color: var(--lime); }
+  .speaker { margin-top: 52px; font-size: 25px; line-height: 1.45; }
+  .speaker strong { display: block; font-size: 32px; }
+  .cover .speaker::before {
+    content: ""; display: block; width: 120px; height: 9px;
+    margin-bottom: 22px; border-radius: 1px; background: var(--lime);
+  }
+  .hero .slide-footer { display: block; color: var(--lavender); }
+  .topics { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 54px; padding: 0; list-style: none; }
+  .topics li {
+    padding: 16px 28px; border-radius: 100px; background: var(--deep-blue);
+    font-size: 22px; font-weight: 700;
+  }
+
+  .card-grid, .steps {
+    display: grid; grid-auto-columns: minmax(0, 1fr); grid-auto-flow: column;
+    gap: 22px; padding: 0; list-style: none;
+  }
+  .card, .chart, .table-panel, .callout, .takeaway, :where(.decisions > div > :not(.arrow)) {
+    border-radius: 16px; background: var(--card);
+  }
+  .card { display: flex; flex-direction: column; gap: 16px; min-height: 392px; padding: 27px; }
+  .card h3 { font-size: 29px; line-height: 1.12; letter-spacing: -.03em; }
+  .card p { color: var(--muted); font-size: 23px; line-height: 1.29; }
+  .card .index { color: var(--blue); font-size: 31px; font-weight: 700; }
+  .card .tag {
+    margin-top: auto; padding: 11px 16px; border-radius: 100px;
+    background: var(--lime); color: var(--ink); font-size: 17px; font-weight: 700; text-align: center;
+  }
+  .card.featured, .takeaway, .callout.spotlight { background: var(--blue); color: var(--card); }
+  .card.featured p { color: var(--card); }
+  .card.featured .index, .card.featured dt, .callout.spotlight strong { color: var(--lime); }
+  .takeaway { margin-top: 28px; padding: 30px 33px; font-size: 26px; line-height: 1.28; }
+  .comparison .card { min-height: 530px; }
+  .comparison h3 { min-height: 77px; }
+  .comparison dl { display: grid; grid-template-rows: minmax(155px, auto) auto; gap: 18px; }
+  .comparison dt { color: var(--blue); font-size: 17px; font-weight: 700; }
+  .comparison dd { margin-top: 9px; font-size: 23px; line-height: 1.28; }
+
+  .steps { align-items: end; flex: 1; }
+  .step { min-height: calc(223px + var(--rise, 0px)); }
+  .direction {
+    display: flex; align-items: center; gap: 18px; margin-top: 20px;
+    color: var(--blue); font-size: 20px; font-weight: 700;
+  }
+  .direction::before { content: ""; height: 3px; background: currentColor; flex: 1; }
+  .direction::after { content: ""; border-block: 8px solid transparent; border-left: 18px solid currentColor; }
+
+  .split { display: grid; grid-template-columns: 1.18fr 1fr; gap: 34px; align-items: stretch; }
+  .split.wide { grid-template-columns: 1.55fr 1fr; }
+  .stack { display: grid; align-content: space-between; gap: 22px; }
+  .metric { font-size: 23px; line-height: 1.32; }
+  .metric dt { margin-bottom: 5px; color: var(--blue); font-size: 43px; font-weight: 700; letter-spacing: -.04em; }
+  .callout { padding: 23px 27px; font-size: 23px; line-height: 1.3; }
+  .callout.note { background: var(--lavender); color: var(--deep-blue); font-weight: 700; }
+  .callout.caveat { background: var(--peach); }
+  .callout.spotlight strong {
+    display: block; margin-bottom: 10px; font-size: 66px; line-height: 1.08; letter-spacing: -.055em;
+  }
+  .chart { min-height: 480px; padding: 26px 28px; font-size: 21px; }
+  .chart figcaption { color: var(--muted); font-size: 23px; font-weight: 700; }
+  .legend {
+    display: flex; flex-wrap: wrap; gap: 12px 26px; margin-top: 16px; padding: 0;
+    font-size: 19px; list-style: none;
+  }
+  .legend li { display: flex; align-items: center; gap: 8px; }
+  .legend li::before { content: ""; width: 19px; height: 19px; background: var(--baseline); }
+  .legend .primary::before { background: var(--blue); }
+
+  .columns {
+    --plot-height: 350px;
+    display: grid; grid-auto-columns: minmax(0, 1fr); grid-auto-flow: column;
+    gap: 14px; margin-top: 34px; padding: 0; list-style: none;
+    background: linear-gradient(var(--rule), var(--rule)) 0 calc(var(--plot-height) - 2px) / 100% 2px no-repeat;
+  }
+  .column-group { display: grid; gap: 10px; text-align: center; }
+  .column-bars { height: var(--plot-height); display: flex; gap: 3px; justify-content: center; align-items: end; }
+  .bar {
+    position: relative; height: var(--size); width: 36%; max-width: 86px;
+    background: var(--baseline);
+  }
+  .bar.primary { background: var(--blue); }
+  .bar span { position: absolute; white-space: nowrap; left: 50%; bottom: 100%; transform: translateX(-50%); }
+  .bar.primary span { font-weight: 700; }
+  .column-label { min-height: 36px; line-height: 1.18; }
+
+  .rows { display: grid; gap: 22px; margin-top: 30px; padding: 0; list-style: none; }
+  .rows li { display: grid; grid-template-columns: 180px 1fr; align-items: center; gap: 13px; }
+  .row-label { text-align: right; line-height: 1.15; }
+  .row-bars {
+    display: grid; gap: 3px; padding-right: 66px; border-left: 2px solid var(--rule);
+  }
+  .row-bars .bar { height: 27px; width: var(--size); max-width: none; }
+  .row-bars .bar span { top: 50%; bottom: auto; left: calc(100% + 6px); transform: translateY(-50%); }
+
+  .table-panel { padding: 20px 24px; }
+  table { width: 100%; border-collapse: collapse; font-size: 23px; line-height: 1.22; }
+  caption { text-align: left; padding-bottom: 16px; color: var(--muted); font-weight: 700; }
+  th, td { padding: 22px 19px; border: 1px solid var(--rule); text-align: left; }
+  .summary th, .summary td { padding-block: 28px; }
+  thead th { color: var(--muted); font-size: 20px; }
+  tbody th, .emphasis td { color: var(--blue); font-weight: 700; }
+  .status { text-align: center; font-weight: 700; }
+  .status.positive { background: var(--green); }
+  .status.qualified { background: var(--lavender); }
+
+  .decisions { display: grid; gap: 22px; }
+  .decisions > div {
+    display: grid; grid-template-columns: 1.14fr 46px 1fr 1fr; gap: 12px;
+  }
+  .decisions dt, .decisions dd:not(.arrow) {
+    display: flex; align-items: center; min-height: 152px; padding: 20px 27px;
+    font-size: 23px; line-height: 1.22;
+  }
+  .decisions dt { background: var(--blue); color: var(--card); font-weight: 700; }
+  .decisions .arrow { align-self: center; justify-self: center; color: var(--blue); font-size: 38px; }
+  .decisions .secondary { background: var(--lavender); color: var(--deep-blue); }
+  .decisions .action { grid-column: span 2; background: var(--lime); font-weight: 700; }
+
+  [hidden] { display: none !important; }
+  .presenting body {
+    display: grid; grid-template-rows: minmax(0, 1fr) auto;
+    height: 100vh; height: 100dvh; overflow: hidden;
+  }
+  .presenting #viewport { position: relative; overflow: hidden; }
+  .presenting #slides {
+    position: absolute; top: 50%; left: 50%; width: var(--slide-width); height: var(--slide-height);
+    transform: translate(-50%, -50%) scale(var(--scale, 1));
+  }
+  #controls {
+    display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 8px 12px;
+    padding: 8px; color: white; font-family: system-ui, sans-serif; font-size: 15px;
+  }
+  #controls button {
+    min-height: 36px; padding: 5px 12px; border: 1px solid #686877; border-radius: 6px;
+    background: #303039; color: white; font: inherit; cursor: pointer;
+  }
+  #controls button:disabled { opacity: .45; cursor: default; }
+  #controls button:focus-visible { outline: 2px solid var(--lime); outline-offset: 2px; }
+  #position { min-width: 68px; text-align: center; font-variant-numeric: tabular-nums; }
+  :fullscreen body { grid-template-rows: minmax(0, 1fr); }
+  :fullscreen #controls { display: none; }
+
+  @page { size: 1600px 900px; margin: 0; }
+  @media print {
+    html, .presenting body, body { display: block; height: auto; overflow: visible; background: white; }
+    .presenting #viewport, .presenting #slides { position: static; height: auto; transform: none; overflow: visible; }
+    #controls { display: none; }
+    .slide, .slide[hidden] {
+      display: flex !important; break-after: page;
+      -webkit-print-color-adjust: exact; print-color-adjust: exact;
+    }
+    .slide:last-child { break-after: auto; }
+  }
+</style>
+</head>
+<body>
+<main id="viewport" aria-label="Presentation">
+  <div id="slides">
+    <!-- Replace the example sections with slides for your talk. -->
+    <section class="slide hero cover" aria-labelledby="cover">
+      <div class="brand">wayfinder</div>
+      <div class="hero-copy">
+        <p class="event">Product review</p>
+        <h1 id="cover">Make support easier to navigate</h1>
+        <p class="subhead">A pilot for getting customers to the right answer</p>
+        <div class="speaker"><strong>Maya Chen</strong>Product Research</div>
+      </div>
+      <footer class="slide-footer">Wayfinder · Illustrative case study</footer>
+    </section>
+
+    <section class="slide" aria-labelledby="journey">
+      <header><h2 id="journey">A request can stall at five points<span class="accent">before the customer finds an answer</span></h2></header>
+      <ol class="card-grid">
+        <li class="card"><span class="index">01</span><h3>Understand the request</h3><p>Find the issue behind the customer’s words.</p><span class="tag">Intake</span></li>
+        <li class="card"><span class="index">02</span><h3>Find the account</h3><p>Identify the relevant workspace and plan.</p><span class="tag">Intake</span></li>
+        <li class="card"><span class="index">03</span><h3>Choose a queue</h3><p>Send the request to the team that can act.</p><span class="tag">Routing</span></li>
+        <li class="card"><span class="index">04</span><h3>Look up guidance</h3><p>Surface an article the agent can use.</p><span class="tag">Agent desk</span></li>
+        <li class="card"><span class="index">05</span><h3>Close the loop</h3><p>Confirm the customer can take the next step.</p><span class="tag">Agent desk</span></li>
+      </ol>
+      <p class="takeaway">The pilot starts with queue selection, where each handoff can be measured.</p>
+      <footer class="slide-footer"><span class="brand">wayfinder</span><span>Illustrative case study</span><span class="page"></span></footer>
+    </section>
+
+    <section class="slide" aria-labelledby="options">
+      <header><h2 id="options">Four ways to route a request<span class="accent">and what each one requires</span></h2></header>
+      <ul class="card-grid comparison">
+        <li class="card"><h3>Manual triage</h3><dl><div><dt>Strength</dt><dd>Handles unusual cases with judgment.</dd></div><div><dt>Tradeoff</dt><dd>Capacity tracks staffed hours.</dd></div></dl></li>
+        <li class="card"><h3>Keyword rules</h3><dl><div><dt>Strength</dt><dd>Easy to audit and adjust.</dd></div><div><dt>Tradeoff</dt><dd>Requires ongoing upkeep as language changes.</dd></div></dl></li>
+        <li class="card"><h3>Self-selection</h3><dl><div><dt>Strength</dt><dd>Lets customers choose a destination.</dd></div><div><dt>Tradeoff</dt><dd>Queue names may be unfamiliar.</dd></div></dl></li>
+        <li class="card featured"><h3>Guided intake</h3><dl><div><dt>Strength</dt><dd>Asks for the detail that determines the route.</dd></div><div><dt>Tradeoff</dt><dd>Adds a question to the form.</dd></div></dl></li>
+      </ul>
+      <footer class="slide-footer"><span class="brand">wayfinder</span><span>Illustrative case study</span><span class="page"></span></footer>
+    </section>
+
+    <section class="slide hero divider" aria-labelledby="pilot">
+      <div class="brand">wayfinder</div>
+      <div class="hero-copy">
+        <h2 id="pilot">What we tested</h2>
+        <p class="subhead">Three measures of a better handoff</p>
+        <ul class="topics"><li>First-route accuracy</li><li>Time to assignment</li><li>Reassignment rate</li></ul>
+      </div>
+      <footer class="slide-footer">Wayfinder · Illustrative case study</footer>
+    </section>
+
+    <section class="slide" aria-labelledby="rollout">
+      <header><h2 id="rollout">A staged rollout<span class="accent">before expanding to more customers</span></h2></header>
+      <ol class="steps">
+        <li class="card step"><span class="index">01</span><h3>Replay tickets</h3><p>Check routes against previously resolved cases.</p></li>
+        <li class="card step" style="--rise:55px"><span class="index">02</span><h3>Review with agents</h3><p>Inspect every disagreement in the replay sample.</p></li>
+        <li class="card step" style="--rise:110px"><span class="index">03</span><h3>Run in shadow</h3><p>Log suggested routes alongside live assignments.</p></li>
+        <li class="card step" style="--rise:165px"><span class="index">04</span><h3>Pilot one queue</h3><p>Start with new billing requests during staffed hours.</p></li>
+        <li class="card step featured" style="--rise:220px"><span class="index">05</span><h3>Expand by queue</h3><p>Open each queue once agents can handle its exceptions.</p></li>
+      </ol>
+      <p class="direction">Closer to live traffic</p>
+      <footer class="slide-footer"><span class="brand">wayfinder</span><span>Illustrative case study</span><span class="page"></span></footer>
+    </section>
+
+    <section class="slide" aria-labelledby="accuracy">
+      <header><h2 id="accuracy">Guided intake improved<span class="accent">first-route accuracy by 20 points</span></h2></header>
+      <div class="split">
+        <figure class="chart">
+          <figcaption>Correct first route in the billing replay</figcaption>
+          <ol class="columns">
+            <li class="column-group"><div class="column-bars"><div class="bar" style="--size:64%"><span>64%</span></div></div><span class="column-label">Queue menu</span></li>
+            <li class="column-group"><div class="column-bars"><div class="bar primary" style="--size:84%"><span>84%</span></div></div><span class="column-label">Guided intake</span></li>
+            <li class="column-group"><div class="column-bars"><div class="bar" style="--size:88%"><span>88%</span></div></div><span class="column-label">Agent triage</span></li>
+          </ol>
+        </figure>
+        <div class="stack">
+          <dl class="metric"><dt>20 pp</dt><dd>higher than the original queue menu</dd></dl>
+          <dl class="metric"><dt>4 pp</dt><dd>below manual review by an agent</dd></dl>
+          <p class="callout note">Keep manual triage for requests with incomplete account details.</p>
+        </div>
+      </div>
+      <footer class="slide-footer"><span class="brand">wayfinder</span><span>Illustrative case study</span><span class="page"></span></footer>
+    </section>
+
+    <section class="slide" aria-labelledby="latency">
+      <header><h2 id="latency">Billing tickets reached a queue<span class="accent">two minutes sooner at the median</span></h2></header>
+      <div class="split wide">
+        <figure class="chart">
+          <figcaption>Time to first assignment by queue</figcaption>
+          <ul class="legend"><li>Queue menu</li><li class="primary">Guided intake</li></ul>
+          <ol class="columns">
+            <li class="column-group"><div class="column-bars"><div class="bar" style="--size:50%"><span>5 min</span></div><div class="bar primary" style="--size:30%"><span>3 min</span></div></div><span class="column-label">Billing</span></li>
+            <li class="column-group"><div class="column-bars"><div class="bar" style="--size:70%"><span>7 min</span></div><div class="bar primary" style="--size:60%"><span>6 min</span></div></div><span class="column-label">Account access</span></li>
+            <li class="column-group"><div class="column-bars"><div class="bar" style="--size:80%"><span>8 min</span></div><div class="bar primary" style="--size:70%"><span>7 min</span></div></div><span class="column-label">Integrations</span></li>
+          </ol>
+        </figure>
+        <div class="stack">
+          <p class="callout spotlight"><strong>5 → 3 min</strong>Median time to first assignment for billing tickets.</p>
+          <p class="callout caveat">The pilot measured staffed hours, when agents could handle exceptions immediately.</p>
+        </div>
+      </div>
+      <footer class="slide-footer"><span class="brand">wayfinder</span><span>Illustrative case study</span><span class="page"></span></footer>
+    </section>
+
+    <section class="slide" aria-labelledby="reassign">
+      <header>
+        <h2 id="reassign">Reassignment fell most<span class="accent">where intake could ask a specific question</span></h2>
+        <p class="context">Share of requests moved to a second queue after the first assignment.</p>
+      </header>
+      <div class="split wide">
+        <figure class="chart horizontal">
+          <figcaption>Requests reassigned by queue</figcaption>
+          <ul class="legend"><li>Queue menu</li><li class="primary">Guided intake</li></ul>
+          <ol class="rows">
+            <li><span class="row-label">Invoice history</span><div class="row-bars"><div class="bar" style="--size:85%"><span>17%</span></div><div class="bar primary" style="--size:35%"><span>7%</span></div></div></li>
+            <li><span class="row-label">Payment method</span><div class="row-bars"><div class="bar" style="--size:70%"><span>14%</span></div><div class="bar primary" style="--size:40%"><span>8%</span></div></div></li>
+            <li><span class="row-label">Account access</span><div class="row-bars"><div class="bar" style="--size:55%"><span>11%</span></div><div class="bar primary" style="--size:45%"><span>9%</span></div></div></li>
+            <li><span class="row-label">Integrations</span><div class="row-bars"><div class="bar" style="--size:80%"><span>16%</span></div><div class="bar primary" style="--size:75%"><span>15%</span></div></div></li>
+          </ol>
+        </figure>
+        <div class="stack">
+          <dl class="metric"><dt>17% → 7%</dt><dd>for invoice history after the form asked for a billing period</dd></dl>
+          <dl class="metric"><dt>16% → 15%</dt><dd>for integrations, where the first question needs work</dd></dl>
+          <p class="callout note">Tune the question for each queue before expanding.</p>
+        </div>
+      </div>
+      <footer class="slide-footer"><span class="brand">wayfinder</span><span>Illustrative case study</span><span class="page"></span></footer>
+    </section>
+
+    <section class="slide" aria-labelledby="table-detail">
+      <header><h2 id="table-detail">Agent review is still needed<span class="accent">for the cases intake cannot resolve</span></h2></header>
+      <div class="split wide">
+        <div class="stack">
+          <div class="table-panel">
+            <table>
+              <caption>Billing ticket review</caption>
+              <thead><tr><th scope="col">Assignment method</th><th scope="col">Median time</th><th scope="col">Correct route</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Queue menu</th><td>5 min</td><td>64%</td></tr>
+                <tr class="emphasis"><th scope="row">Guided intake</th><td>3 min</td><td>84%</td></tr>
+                <tr><th scope="row">Agent triage</th><td>6 min</td><td>88%</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="callout caveat">Time came from the live pilot. Correctness came from the billing replay.</p>
+        </div>
+        <p class="callout spotlight"><strong>84%</strong>of replayed billing requests reached the correct queue with guided intake.</p>
+      </div>
+      <footer class="slide-footer"><span class="brand">wayfinder</span><span>Illustrative case study</span><span class="page"></span></footer>
+    </section>
+
+    <section class="slide" aria-labelledby="rollup">
+      <header><h2 id="rollup">The next rollout<span class="accent">starts with billing and payment</span></h2></header>
+      <div class="table-panel summary">
+        <table>
+          <thead><tr><th scope="col">Queue</th><th scope="col">Pilot observation</th><th scope="col">Reassigned</th><th scope="col">Next step</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Invoice history</th><td>Billing period narrowed the route.</td><td>17% → 7%</td><td class="status positive">Expand</td></tr>
+            <tr><th scope="row">Payment method</th><td>Payment type reduced handoffs.</td><td>14% → 8%</td><td class="status positive">Expand</td></tr>
+            <tr><th scope="row">Account access</th><td>Some requests still lacked a workspace.</td><td>11% → 9%</td><td class="status qualified">Refine</td></tr>
+            <tr><th scope="row">Integrations</th><td>Similar issues spanned several products.</td><td>16% → 15%</td><td class="status qualified">Refine</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <footer class="slide-footer"><span class="brand">wayfinder</span><span>Illustrative case study</span><span class="page"></span></footer>
+    </section>
+
+    <section class="slide" aria-labelledby="rules">
+      <header><h2 id="rules">A rule for deciding<span class="accent">which queue to pilot next</span></h2></header>
+      <dl class="decisions">
+        <div><dt>Can one answer determine the route?</dt><dd class="arrow" aria-hidden="true">→</dd><dd>No · Send to agent triage.</dd><dd class="secondary">Yes · Try guided intake.</dd></div>
+        <div><dt>Do the replay results hold in shadow?</dt><dd class="arrow" aria-hidden="true">→</dd><dd>No · Review disagreements with agents.</dd><dd class="secondary">Yes · Pilot during staffed hours.</dd></div>
+        <div><dt>Do fewer requests get reassigned?</dt><dd class="arrow" aria-hidden="true">→</dd><dd class="action">Expand once agents can handle the remaining exceptions.</dd></div>
+      </dl>
+      <footer class="slide-footer"><span class="brand">wayfinder</span><span>Illustrative case study</span><span class="page"></span></footer>
+    </section>
+
+    <section class="slide hero closing" aria-labelledby="close">
+      <div class="brand">wayfinder</div>
+      <div class="hero-copy">
+        <h2 id="close">Ask one useful question.<span class="accent">Get to the right queue.</span></h2>
+        <div class="speaker"><strong>Next up</strong>Expand billing intake and review the first week of handoffs.</div>
+      </div>
+      <footer class="slide-footer">Wayfinder · Illustrative case study</footer>
+    </section>
+  </div>
+</main>
+<nav id="controls" aria-label="Slide controls" hidden>
+  <button id="previous" type="button" title="Left arrow">Previous</button>
+  <output id="position" aria-live="polite"></output>
+  <button id="next" type="button" title="Right arrow or Space">Next</button>
+  <button id="fullscreen" type="button" title="F">Fullscreen</button>
+</nav>
+<script>
+  const viewport = document.querySelector("#viewport");
+  const stage = document.querySelector("#slides");
+  const slides = Array.from(stage.querySelectorAll(".slide"));
+  const controls = document.querySelector("#controls");
+  const previous = document.querySelector("#previous");
+  const next = document.querySelector("#next");
+  const fullscreen = document.querySelector("#fullscreen");
+  const position = document.querySelector("#position");
+  let current = 0;
+
+  slides.forEach((slide, index) => {
+    const page = slide.querySelector(".page");
+    if (page) page.textContent = index + 1;
+  });
+
+  function showSlide(index) {
+    current = Math.max(0, Math.min(index, slides.length - 1));
+    slides.forEach((slide, number) => { slide.hidden = number !== current; });
+    position.textContent = (current + 1) + " / " + slides.length;
+    previous.disabled = current === 0;
+    next.disabled = current === slides.length - 1;
+  }
+
+  function fitStage() {
+    const scale = Math.min(viewport.clientWidth / stage.offsetWidth, viewport.clientHeight / stage.offsetHeight);
+    stage.style.setProperty("--scale", scale);
+  }
+
+  function toggleFullscreen() {
+    const transition = document.fullscreenElement
+      ? document.exitFullscreen()
+      : document.documentElement.requestFullscreen();
+    transition.catch(() => {});
+  }
+
+  document.documentElement.classList.add("presenting");
+  controls.hidden = false;
+  fullscreen.hidden = !document.fullscreenEnabled;
+  showSlide(0);
+  fitStage();
+  new ResizeObserver(fitStage).observe(viewport);
+
+  previous.addEventListener("click", () => showSlide(current - 1));
+  next.addEventListener("click", () => showSlide(current + 1));
+  fullscreen.addEventListener("click", toggleFullscreen);
+  document.addEventListener("keydown", event => {
+    if (event.ctrlKey || event.metaKey || event.altKey || event.defaultPrevented) return;
+    if (event.target.closest("input, textarea, select, [contenteditable]")) return;
+    const key = event.key.toLowerCase();
+    if ((key === " " || key === "enter") && event.target.closest("a, button")) return;
+
+    switch (key) {
+      case "arrowright":
+      case "pagedown":
+      case " ": showSlide(current + 1); break;
+      case "arrowleft":
+      case "pageup": showSlide(current - 1); break;
+      case "home": showSlide(0); break;
+      case "end": showSlide(slides.length - 1); break;
+      case "f": if (document.fullscreenEnabled) toggleFullscreen(); break;
+      default: return;
+    }
+    event.preventDefault();
+  });
+</script>
+</body>
+</html>
