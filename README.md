@@ -7,7 +7,7 @@ A collection of independently installable presentation styles. Each skill includ
 | Cloudflare-inspired | [cloudflare-html-slides](skills/cloudflare-html-slides/SKILL.md) | [11-slide example and template](skills/cloudflare-html-slides/assets/deck.html) |
 | Glean-inspired | [glean-html-slides](skills/glean-html-slides/SKILL.md) | [12-slide example and template](skills/glean-html-slides/assets/deck.html) |
 | Palantir-inspired | [palantir-html-slides](SKILL.md) | [Animated slide template](assets/deck.html) |
-| Poteto-inspired | [poteto-html-slides](skills/poteto-html-slides/SKILL.md) | [11-slide example and template](skills/poteto-html-slides/assets/deck.html) |
+| Poteto-inspired | [poteto-html-slides](skills/poteto-html-slides/SKILL.md) | [36-slide talk reconstruction](skills/poteto-html-slides/assets/deck.html) |
 
 ## Install and use
 
@@ -17,11 +17,11 @@ The repository root remains the Palantir skill entry point and supports existing
 
 An independent open-source collection inspired by public presentations.
 
-## Poteto-style technical slides
+## Poteto reference deck
 
-[![Six slides from the original bike co-op example](examples/poteto-preview.webp)](skills/poteto-html-slides/assets/deck.html)
+[![Six slides from the Poteto talk reconstruction](examples/poteto-preview.webp)](skills/poteto-html-slides/assets/deck.html)
 
-Lauren Tan’s *All Code Is Slop (Except Mine)* pairs marker typography and lightly drawn technical figures with illustrated interludes and real evidence. The [original bike co-op example](skills/poteto-html-slides/assets/deck.html) includes an embedded marker font, editable HTML and Canvas diagrams, two generated illustrations, and a credited workshop photograph. [Official talk](https://ai.engineer/talks/O_zcc6Xl12g-all-code-is-slop-except-mine) · [Media guide and asset credits](skills/poteto-html-slides/references/media.md)
+The [36-slide HTML example](skills/poteto-html-slides/assets/deck.html) reconstructs the supplied frames from Lauren Tan’s *All Code Is Slop (Except Mine)*. Text, charts, and hand-drawn technical diagrams use HTML and Canvas. The original artwork and documentary screen captures are embedded as images. Download the HTML and open it offline. [Official talk](https://ai.engineer/talks/O_zcc6Xl12g-all-code-is-slop-except-mine) · [Media and reconstruction notes](skills/poteto-html-slides/references/media.md)
 
 ## Cloudflare reference deck
 
