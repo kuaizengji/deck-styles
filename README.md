@@ -1,14 +1,34 @@
-<h1><img src="assets/wordmark.svg" alt="pltr-deck" width="360"></h1>
+# Enterprise Slides Skills
 
-Palantir-inspired animated HTML slides. By default, each slide reveals its content automatically and waits for a manual page turn. The deck is a single HTML file that runs offline.
+A collection of independently installable presentation styles. Each skill includes an offline HTML starter and a layout reference.
 
-An independent open-source project inspired by Palantir’s presentation style. Not affiliated with or endorsed by Palantir Technologies.
+| Style | Skill | Starter |
+| --- | --- | --- |
+| Cloudflare-inspired | [cloudflare-html-slides](skills/cloudflare-html-slides/SKILL.md) | [11-slide example and template](skills/cloudflare-html-slides/assets/deck.html) |
+| Glean-inspired | [glean-html-slides](skills/glean-html-slides/SKILL.md) | [12-slide example and template](skills/glean-html-slides/assets/deck.html) |
+| Palantir-inspired | [palantir-html-slides](SKILL.md) | [Animated slide template](assets/deck.html) |
+
+## Install and use
+
+For Cloudflare or Glean, copy the corresponding full folder from `skills/` into your Codex skills directory (typically `~/.codex/skills/`). Invoke `$cloudflare-html-slides` or `$glean-html-slides` with your outline and, if available, the measurements and branding you want on the slides. Download a starter and open it in a browser to preview the style. Use the arrow keys or Space to turn pages and **F** for fullscreen.
+
+The repository root remains the Palantir skill entry point and supports existing root-based installs. For other styles, put each skill in its own `skills/<style>-html-slides/` folder with its `SKILL.md`, assets, and references. Use repository-relative links when adding a style to the table.
+
+An independent open-source project inspired by public presentations. The styles have no affiliation with Cloudflare, Glean, or Palantir.
+
+## Cloudflare reference deck
+
+[![Six slides from the Cloudflare HTML reconstruction](examples/cloudflare-preview.webp)](examples/cloudflare-original.html)
+
+[Download the 33-slide HTML reconstruction](examples/cloudflare-original.html) with GitHub’s download button and open it in a browser. It redraws the supplied screenshots of Michelle Chen’s *Cloudflare is a neolab* talk at AI Engineer Code Summit 2026 with editable text, diagrams, and charts. The source screenshots supplied two repeat captures. The reconstruction places the “Forwards.” divider before the CI demo.
+
+The maps follow the projected visual positions. Code, figures, and pricing are as shown in the talk. The CI slide is a recorded snapshot with schematic timing segments, and the benchmark slide keeps the displayed trace values and sample medians. For new work, start with the [original image-delivery example](skills/cloudflare-html-slides/assets/deck.html), which uses fictional data.
 
 ## Palantir Q3 2026 reference deck
 
 [![Six slides from the HTML reconstruction](examples/palantir-preview.webp)](examples/palantir-original.html)
 
-[Download the 31-slide HTML reconstruction](https://raw.githubusercontent.com/kuaizengji/pltr-deck/main/examples/palantir-original.html) and open it in a browser. The HTML example recreates the on-screen graphics in David Carbutt’s [*Palantir’s CEO Just Said the UNTHINKABLE!*](https://www.youtube.com/watch?v=ofmTLI86w6Y), which excerpts Palantir’s Q3 2026 earnings call held on November 2, 2026.
+Download [the 31-slide HTML reconstruction](examples/palantir-original.html) with GitHub’s download button and open it in a browser. The HTML example recreates the on-screen graphics in David Carbutt’s [*Palantir’s CEO Just Said the UNTHINKABLE!*](https://www.youtube.com/watch?v=ofmTLI86w6Y), which excerpts Palantir’s Q3 2026 earnings call held on November 2, 2026.
 
 Palantir Investor Relations lists the [official earnings webcast](https://www.youtube.com/watch?v=LUjkWDaubhg) and a separate [official Business Update presentation](https://investors.palantir.com/files/Palantir%20-%20Q3%202026%20Business%20Update.pdf) on its [Q3 2026 event listing](https://investors.palantir.com/events/1000). New decks start from [the reusable template](assets/deck.html).
 
