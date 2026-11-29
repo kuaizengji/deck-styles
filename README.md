@@ -4,16 +4,25 @@ A collection of independently installable presentation styles. Each skill includ
 
 | Style | Skill | Starter |
 | --- | --- | --- |
+| Cloudflare-inspired | [cloudflare-html-slides](skills/cloudflare-html-slides/SKILL.md) | [11-slide example and template](skills/cloudflare-html-slides/assets/deck.html) |
 | Glean-inspired | [glean-html-slides](skills/glean-html-slides/SKILL.md) | [12-slide example and template](skills/glean-html-slides/assets/deck.html) |
 | Palantir-inspired | [palantir-html-slides](SKILL.md) | [Animated slide template](assets/deck.html) |
 
 ## Install and use
 
-For Glean, copy the full `skills/glean-html-slides/` folder into your Codex skills directory (typically `~/.codex/skills/`). Invoke `$glean-html-slides` with your outline and, if available, the measurements and branding you want on the slides. To browse the example first, download the starter and open it in a browser. Use the arrow keys or Space to turn pages and **F** for fullscreen.
+For Cloudflare or Glean, copy the corresponding full folder from `skills/` into your Codex skills directory (typically `~/.codex/skills/`). Invoke `$cloudflare-html-slides` or `$glean-html-slides` with your outline and, if available, the measurements and branding you want on the slides. Download a starter and open it in a browser to preview the style. Use the arrow keys or Space to turn pages and **F** for fullscreen.
 
 The repository root remains the Palantir skill entry point and supports existing root-based installs. For other styles, put each skill in its own `skills/<style>-html-slides/` folder with its `SKILL.md`, assets, and references. Use repository-relative links when adding a style to the table.
 
-An independent open-source project inspired by public presentations. The styles have no affiliation with Glean or Palantir.
+An independent open-source project inspired by public presentations. The styles have no affiliation with Cloudflare, Glean, or Palantir.
+
+## Cloudflare reference deck
+
+[![Six slides from the Cloudflare HTML reconstruction](examples/cloudflare-preview.webp)](examples/cloudflare-original.html)
+
+[Download the 33-slide HTML reconstruction](examples/cloudflare-original.html) with GitHub’s download button and open it in a browser. It redraws the supplied screenshots of Michelle Chen’s *Cloudflare is a neolab* talk at AI Engineer Code Summit 2026 with editable text, diagrams, and charts. The source screenshots supplied two repeat captures. The reconstruction places the “Forwards.” divider before the CI demo.
+
+The maps follow the projected visual positions. Code, figures, and pricing are as shown in the talk. The CI slide is a recorded snapshot with schematic timing segments, and the benchmark slide keeps the displayed trace values and sample medians. For new work, start with the [original image-delivery example](skills/cloudflare-html-slides/assets/deck.html), which uses fictional data.
 
 ## Palantir Q3 2026 reference deck
 

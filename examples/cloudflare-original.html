@@ -1,0 +1,555 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cloudflare is a neolab — reference reconstruction</title>
+<meta name="description" content="Independent HTML reconstruction from supplied screenshots. Michelle Chen, AI Engineer Code Summit 2026.">
+<style>
+  :root {
+    --canvas: #040404;
+    --ink: #f7f6f3;
+    --soft: #acaaa9;
+    --line: #363435;
+    --orange: #ff6238;
+    --blue: #65a8ff;
+    --green: #55e1a6;
+    --purple: #b78af9;
+    --mono: "IBM Plex Mono", "DejaVu Sans Mono", Consolas, monospace;
+  }
+
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--canvas); color: var(--ink); font-family: var(--mono); }
+  h1, h2, h3, p, ol, ul, pre, blockquote, figure { margin: 0; }
+  h1, h2, h3 { font-weight: 400; }
+  :lang(zh) { font-family: "Noto Sans CJK SC", "PingFang SC", "Microsoft YaHei", sans-serif; }
+  [hidden] { display: none !important; }
+  .slide { position: relative; width: 1600px; height: 900px; overflow: hidden; background: var(--canvas); }
+  .slide img.mark { position: absolute; right: 61px; top: 45px; width: 72px; height: 36px; object-fit: contain; }
+  .year { position: absolute; left: 128px; top: 45px; font-size: 34px; line-height: 1; }
+  .chapter { position: absolute; left: 128px; bottom: 53px; font-size: 18px; letter-spacing: .08em; color: #888587; }
+  .credit { position: absolute; left: 128px; bottom: 86px; font-size: 24px; line-height: 1.55; }
+  .content { position: absolute; inset: var(--top, 175px) 128px auto; }
+  .title { font-size: 66px; line-height: 1.16; letter-spacing: -.01em; }
+  .statement { font-size: 123px; line-height: 1.085; letter-spacing: -.025em; }
+  .divider .statement { font-size: 153px; }
+  .subhead { margin-top: 48px; font-size: 32px; line-height: 1.25; color: var(--soft); }
+  .kicker { margin-bottom: 40px; font-size: 27px; }
+  .quote { margin-left: 20px; max-width: 1300px; font-style: italic; font-size: 65px; line-height: 1.33; letter-spacing: -.02em; }
+  .quote .original { display: block; font-size: 96px; font-style: normal; margin-bottom: 52px; }
+  .quote .translation { font-size: 50px; }
+  .attribution { margin: 48px 0 0 20px; font-size: 25px; color: var(--soft); }
+  .caption { font-size: 19px; line-height: 1.35; color: var(--soft); }
+  .note { font-size: 26px; line-height: 1.4; color: var(--soft); }
+  .muted { color: var(--soft); }
+  .orange { --tone: var(--orange); }
+  .blue { --tone: var(--blue); }
+  .green { --tone: var(--green); }
+  .purple { --tone: var(--purple); }
+  .tone { color: var(--tone, var(--ink)); }
+  .body { margin-top: var(--gap, 64px); }
+  .after { margin-top: 24px; }
+
+  .flow-row, .flow { display: flex; align-items: center; }
+  .flow-row + .flow-row { margin-top: 44px; }
+  .flow-row > .label { flex: 0 0 222px; font-size: 23px; }
+  .node {
+    flex: none; width: var(--w, 158px); min-height: var(--h, 87px); padding: 10px 7px;
+    display: grid; place-content: center; border-radius: 7px; text-align: center;
+    border: 1px solid var(--tone, var(--line)); color: var(--tone, var(--ink));
+    font-size: 23px; line-height: 1.1;
+  }
+  .node small { color: var(--soft); font-size: 17px; }
+  .node.dashed { border-style: dashed; color: var(--soft); }
+  .edge { position: relative; flex: 1; min-width: 0; height: 1px; background: var(--tone, #69656a); }
+  .edge::after {
+    content: ""; position: absolute; top: 50%; right: 0; transform: translateY(-50%);
+    border-block: 7px solid transparent; border-left: 11px solid var(--tone, #69656a);
+  }
+  .edge > span {
+    position: absolute; left: 50%; bottom: 8px; width: max-content; max-width: 95%;
+    transform: translateX(-50%); font-size: 18px; text-align: center; color: var(--soft);
+  }
+  .flow .node { flex: 1 1 0; width: auto; min-width: 0; }
+  .flow .edge { flex: 0 0 24px; }
+  .tokens { display: flex; gap: 8px; }
+  .tokens .node { width: auto; min-height: 78px; padding-inline: 17px; }
+
+  .triptych, .timeline, .cards, .metrics { display: grid; grid-template-columns: repeat(var(--cols, 3), minmax(0,1fr)); gap: 24px; }
+  .triptych > div { border-top: 1px solid var(--tone, var(--orange)); padding-top: 22px; }
+  .triptych strong { display: block; font-size: 52px; font-weight: 400; }
+  .triptych h3 { margin-top: 20px; color: var(--tone, var(--orange)); font-size: 36px; }
+  .triptych p { margin-top: 6px; color: var(--soft); font-size: 23px; line-height: 1.2; }
+  .timeline { list-style: none; padding: 0; gap: 0; }
+  .timeline li { border-top: 1px solid var(--line); padding: 33px 24px 0 0; position: relative; }
+  .timeline li:last-child { border-color: transparent; }
+  .timeline li::before {
+    content: ""; position: absolute; left: 0; top: -12px; width: 23px; height: 23px; border-radius: 50%;
+    background: var(--tone, var(--soft));
+  }
+  .timeline time { display: block; font-size: 21px; color: var(--soft); margin-bottom: 10px; }
+  .timeline span { font-size: 28px; line-height: 1.3; }
+
+  .panel {
+    display: flex; flex-direction: column; min-width: 0; min-height: var(--height, 192px);
+    padding: var(--padding, 24px); border: 1px solid var(--tone, var(--line)); border-radius: 8px;
+    background: color-mix(in srgb, var(--tone, #fff) 6%, var(--canvas));
+  }
+  .panel h3 { font-size: var(--panel-title, 27px); line-height: 1.15; color: var(--tone, var(--ink)); }
+  .panel p, .panel ul { margin-top: 12px; font-size: 21px; line-height: 1.34; }
+  .panel .result { margin-top: auto; padding-top: 18px; }
+  .panel.center { justify-content: center; align-items: center; text-align: center; }
+  .panel.center p { margin-top: 6px; }
+  .panel.center h3 { color: var(--ink); }
+  .panel.dashed { border-style: dashed; --tone: #888587; background: transparent; }
+  .panel.dashed h3 { color: var(--soft); font-size: 46px; }
+  .panel.feature { background: #241109; }
+  .panel.flat { background: transparent; }
+  .panel.prompt-card h3 { color: var(--ink); }
+  .panel.result-first .result { margin-top: 14px; padding-top: 0; }
+  .panel.result-first .muted { margin-top: auto; padding-top: 13px; }
+  .underbar { margin-top: 23px; padding-top: 12px; border-top: 1px solid var(--orange); font-size: 25px; color: var(--orange); }
+  .mark-check { color: var(--orange); margin-bottom: 11px; }
+  .legend { display: flex; flex-wrap: wrap; gap: 14px; font-size: 18px; color: var(--soft); }
+  .legend span::before { content: ""; display: inline-block; width: 10px; height: 10px; margin-right: 8px; background: var(--tone, var(--soft)); }
+
+  .metrics strong { display: block; font-size: var(--measure, 67px); font-weight: 400; line-height: 1.1; }
+  .metrics p { margin-top: 11px; font-size: 21px; line-height: 1.25; color: var(--soft); }
+  .bar-row { display: grid; grid-template-columns: 242px 1fr 148px; gap: 24px; align-items: center; }
+  .bar-row + .bar-row { margin-top: 23px; }
+  .bar-row .label, .bar-row .value { font-size: 25px; }
+  .track { position: relative; display: flex; align-items: stretch; gap: 3px; height: var(--bar-height, 36px); }
+  .track .value { position: absolute; left: calc(var(--end) + 15px); top: 50%; transform: translateY(-50%); white-space: nowrap; }
+  .wide-labels .bar-row { grid-template-columns: 288px 1fr 80px; }
+  .segment { flex: 0 0 var(--size); min-width: 0; background: var(--tone, #565458); }
+  .columns { display: grid; grid-template-columns: repeat(var(--cols, 5), minmax(0,1fr)); gap: 22px; padding: 0; list-style: none; }
+  .column-mark { position: relative; display: flex; align-items: end; height: 333px; margin-top: 52px; }
+  .column-mark .segment { flex-basis: auto; width: 49%; height: var(--size); min-height: 3px; }
+  .column-mark span { position: absolute; bottom: max(calc(var(--size) + 12px), 14px); left: 0; font-size: 34px; }
+  .column-name { display: block; margin-top: 11px; font-size: 23px; }
+  .column-note { display: block; margin-top: 4px; font-size: 18px; color: var(--soft); }
+
+  .code-panel { background: #101010; border: 1px solid var(--line); border-radius: 8px; padding: 24px 31px; }
+  pre { font: inherit; font-size: 21px; line-height: 1.46; white-space: pre-wrap; overflow-wrap: anywhere; }
+  code { font: inherit; }
+  .code-string { color: var(--green); }
+  .code-comment { color: #a09c9e; }
+  .prompt { border: 1px solid var(--orange); border-radius: 7px; padding: 22px 28px; font-size: 31px; line-height: 1.22; }
+
+  .traces { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  .trace-panel { border: 1px solid var(--line); border-radius: 9px; padding: 22px 24px; }
+  .trace-panel h3 { color: var(--tone, var(--ink)); font-size: 30px; }
+  .trace-panel > .caption { margin-top: 7px; }
+  .trace-panel .metrics { --cols: 4; --measure: 33px; gap: 11px; margin-top: 21px; }
+  .trace-panel .metrics p { margin-top: 5px; font-size: 17px; }
+  .trace-chart { display: grid; gap: 10px; margin-top: 22px; }
+  .trace-row { display: grid; grid-template-columns: 180px 1fr; gap: 12px; align-items: center; font-size: 17px; }
+  .trace-track { height: 15px; position: relative; background: #141313; }
+  .trace-track i { position: absolute; top: 0; height: 100%; left: var(--start); width: max(var(--size), 2px); background: var(--tone); }
+  .trace-axis { display: flex; justify-content: space-between; margin-left: 192px; padding-top: 5px; border-top: 1px solid var(--line); font-size: 15px; color: var(--soft); }
+  .trace-result { margin-top: 22px; padding-top: 14px; border-top: 1px solid var(--line); font-size: 18px; line-height: 1.35; }
+  .demo .content { inset-inline: 48px; }
+  .demo .title { font-size: 37px; line-height: 1.1; }
+  .demo .prompt { padding-block: 15px; font-size: 23px; }
+  .demo .trace-chart { gap: 7px; }
+  .demo .legend { gap: 18px; }
+
+  .dot-map { display: block; width: 1080px; height: 442px; }
+  .presenting body { display: grid; grid-template-rows: minmax(0,1fr) auto; height: 100vh; height: 100dvh; overflow: hidden; }
+  .presenting main { position: relative; overflow: hidden; }
+  .presenting #slides { position: absolute; top: 50%; left: 50%; width: 1600px; height: 900px; transform: translate(-50%,-50%) scale(var(--scale, 1)); }
+  #controls { display: flex; justify-content: center; align-items: center; gap: 12px; padding: 7px; font-size: 13px; }
+  #controls button { background: #141313; color: var(--ink); border: 1px solid #555154; border-radius: 5px; padding: 7px 10px; font: inherit; cursor: pointer; }
+  #controls button:disabled { opacity: .48; cursor: default; }
+  #controls button:focus-visible { outline: 2px solid var(--orange); outline-offset: 2px; }
+  #position { min-width: 60px; text-align: center; }
+  :fullscreen body { grid-template-rows: minmax(0,1fr); }
+  :fullscreen #controls { display: none; }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .presenting .slide:not([hidden]) [data-reveal] { animation: enter .28s ease-out var(--delay, 60ms) both; }
+    @keyframes enter { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+  }
+
+  @page { size: 1600px 900px; margin: 0; }
+  @media print {
+    html, .presenting body, body { display: block; height: auto; overflow: visible; }
+    .presenting main, .presenting #slides { position: static; height: auto; transform: none; overflow: visible; }
+    #controls { display: none; }
+    .slide, .slide[hidden] { display: block !important; break-after: page; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+    .slide:last-child { break-after: auto; }
+    [data-reveal] { animation: none !important; }
+  }
+</style>
+</head>
+<body>
+<main id="viewport" aria-label="Presentation">
+<div id="slides">
+<section class="slide " id="cover" aria-labelledby="cover-title">
+<div class="content" style="--top:263px"><h1 class="statement" id="cover-title">Cloudflare<br>is a <span class="tone orange">neolab</span></h1></div>
+<p class="credit">Michelle Chen<br><span class="muted">Group PM, AI Platform · AI Engineer Code Summit 2026</span></p></section>
+
+<section class="slide" id="kierkegaard" aria-label="Quotation by Søren Kierkegaard">
+<div class="content" style="--top:267px"><blockquote class="quote">“Life can only be understood<br>backwards, but it must be<br>lived forwards.”</blockquote><p class="attribution">– Søren Kierkegaard</p></div>
+</section>
+
+<section class="slide " id="cdn" aria-labelledby="cdn-title">
+<p class="year">2010</p>
+<div class="content" style="--top:211px"><h2 class="title" id="cdn-title">Cloudflare starts as a <span class="tone orange">CDN</span></h2>
+<div class="body" data-reveal style="--gap:75px"><div class="flow-row"><p class="label tone ">no CDN</p><div class="node  " style="--w:158px"><span>user</span></div><div class="edge " aria-hidden="true"><span>every request crosses the world</span></div><div class="node  " style="--w:174px"><span>origin</span></div></div><div class="flow-row"><p class="label tone orange">Cloudflare</p><div class="node  " style="--w:158px"><span>user</span></div><div class="edge orange" aria-hidden="true"></div><div class="node orange " style="--w:197px"><span>cache</span></div><div class="edge " aria-hidden="true"><span>only on a miss</span></div><div class="node  dashed" style="--w:174px"><span>origin</span></div></div><p class="note after">A CDN is only as fast as its distance to the user.</p></div></div>
+<footer class="chapter">BACKWARDS</footer>
+</section>
+
+<section class="slide " id="cdn-map" aria-labelledby="cdn-map-title">
+<p class="year">2010</p>
+<div class="content" style="--top:142px"><h2 class="title" id="cdn-map-title">The fastest CDN has to be<br><span class="tone orange">everywhere</span></h2>
+<div class="body" data-reveal style="--gap:35px"><canvas class="dot-map" id="sites-2010" width="1080" height="442" role="img" aria-label="Dotted world map with orange edge locations as projected in the talk.">Dotted world map with orange edge locations as projected in the talk.</canvas></div></div>
+<footer class="chapter">BACKWARDS</footer>
+</section>
+
+<section class="slide " id="compute" aria-labelledby="compute-title">
+<p class="year">2017–2025</p>
+<div class="content" style="--top:250px"><h2 class="title" id="compute-title">Compute: your code, running in<br>every location</h2>
+<div class="body" data-reveal style="--gap:73px"><div class="triptych orange"><div><strong>2017</strong><h3>Workers</h3><p>serverless functions</p></div><div><strong>2020</strong><h3>Durable Objects</h3><p>stateful, one per name</p></div><div><strong>2025</strong><h3>Containers</h3><p>any image, next to a Worker</p></div></div></div></div>
+<footer class="chapter">BACKWARDS</footer>
+</section>
+
+<section class="slide " id="storage" aria-labelledby="storage-title">
+<p class="year">2018–2022</p>
+<div class="content" style="--top:255px"><h2 class="title" id="storage-title">Storage: your data, next to<br>the compute</h2>
+<div class="body" data-reveal style="--gap:73px"><div class="triptych orange"><div><strong>2018</strong><h3>KV</h3><p>global key-value</p></div><div><strong>2021</strong><h3>R2</h3><p>object storage</p></div><div><strong>2022</strong><h3>D1</h3><p>serverless SQL</p></div></div></div></div>
+<footer class="chapter">BACKWARDS</footer>
+</section>
+
+<section class="slide " id="gpu-map" aria-labelledby="gpu-map-title">
+<p class="year">2023</p>
+<div class="content" style="--top:121px"><h2 class="title" id="gpu-map-title"><span class="tone orange">Workers AI</span>: GPUs in the<br>network</h2>
+<div class="body" data-reveal style="--gap:33px"><canvas class="dot-map" id="sites-2023" width="1080" height="442" role="img" aria-label="Dotted world map with orange edge locations and white GPU marks as projected in the talk.">Dotted world map with orange edge locations and white GPU marks as projected in the talk.</canvas></div></div>
+<footer class="chapter">BACKWARDS</footer>
+</section>
+
+<section class="slide " id="smaller" aria-labelledby="smaller-title">
+<p class="year">2023</p>
+<div class="content" style="--top:346px"><p class="kicker">Cloudflare's hypothesis</p><h2 class="statement" id="smaller-title">Models get <span class="tone orange">smaller</span></h2></div>
+<footer class="chapter">BACKWARDS</footer>
+</section>
+
+<section class="slide " id="model-size" aria-labelledby="model-size-title">
+<p class="year">2026</p>
+<div class="content" style="--top:139px"><h2 class="title" id="model-size-title">Anyway, the opposite happened</h2>
+<div class="body" data-reveal style="--gap:21px"><ol class="columns" style="--cols:5"><li><div class="column-mark" style="--size:0.25%"><div class="segment orange" style="--size:0.25%" aria-hidden="true"></div><span class="tone orange">7B</span></div><span class="column-name">Llama 2 7B</span><span class="column-note">2023</span></li><li><div class="column-mark" style="--size:14.46%"><div class="segment " style="--size:14.46%" aria-hidden="true"></div><span class="tone ">405B</span></div><span class="column-name">Llama 3.1</span><span class="column-note">2024</span></li><li><div class="column-mark" style="--size:23.96%"><div class="segment " style="--size:23.96%" aria-hidden="true"></div><span class="tone ">671B</span></div><span class="column-name">DeepSeek-V3</span><span class="column-note">Dec 2024</span></li><li><div class="column-mark" style="--size:35.71%"><div class="segment " style="--size:35.71%" aria-hidden="true"></div><span class="tone ">1T</span></div><span class="column-name">Kimi K2</span><span class="column-note">2025</span></li><li><div class="column-mark" style="--size:100%"><div class="segment " style="--size:100%" aria-hidden="true"></div><span class="tone ">2.8T</span></div><span class="column-name">Kimi K3</span><span class="column-note">today</span></li></ol><p class="caption after">Total parameters of open-weight models, as published</p></div></div>
+<footer class="chapter">BACKWARDS</footer>
+</section>
+
+<section class="slide " id="giant-models" aria-labelledby="giant-models-title">
+<p class="year">2026</p>
+<div class="content" style="--top:291px"><h2 class="title" id="giant-models-title">So Cloudflare got really good<br>at serving giant models</h2>
+<div class="body" data-reveal style="--gap:77px"><div class="triptych purple"><div><strong>Kimi</strong></div><div><strong>GLM</strong></div><div><strong>DeepSeek</strong></div></div></div></div>
+<footer class="chapter">BACKWARDS</footer>
+</section>
+
+<section class="slide " id="agent-cloud-gap" aria-labelledby="agent-cloud-gap-title">
+<p class="year">2026</p>
+<div class="content" style="--top:211px"><h2 class="title" id="agent-cloud-gap-title">By 2026, everything was ready<br>for agents</h2>
+<div class="body" data-reveal style="--gap:71px"><div class="cards" style="--cols:5;--height:213px;--padding:8px;--panel-title:25px">
+<article class="panel orange center flat"><span class="mark-check" aria-label="Ready">✓</span><h3>infrastructure</h3><p class="muted">network + GPUs</p></article>
+<article class="panel orange center flat"><span class="mark-check" aria-label="Ready">✓</span><h3>compute</h3><p class="muted">Workers, Durable Objects, Containers</p></article>
+<article class="panel orange center flat"><span class="mark-check" aria-label="Ready">✓</span><h3>storage</h3><p class="muted">KV, R2, D1</p></article>
+<article class="panel orange center flat"><span class="mark-check" aria-label="Ready">✓</span><h3>models</h3><p class="muted">Kimi, GLM, DeepSeek</p></article>
+<article class="panel  center dashed"><h3>?</h3></article>
+</div><p class="underbar">the agent cloud</p></div></div>
+<footer class="chapter">BACKWARDS</footer>
+</section>
+
+<section class="slide" id="east-wind-proverb" aria-label="Quotation by Chinese proverb">
+<div class="content" style="--top:255px"><blockquote class="quote"><span class="original" lang="zh-CN">万事俱备，只欠东风。</span><span class="translation">“Everything is ready. All that’s missing<br>is the <span class="tone orange">east wind</span>.”</span></blockquote><p class="attribution">– Chinese proverb</p></div>
+</section>
+
+<section class="slide " id="system-one" aria-labelledby="system-one-title">
+<p class="year">2026</p>
+<div class="content" style="--top:220px"><h2 class="title" id="system-one-title">The east wind: <span class="tone blue">Jev</span> and System<br>One models</h2>
+<div class="body" data-reveal style="--gap:61px"><div class="flow-row"><p class="label tone purple">LLM</p><div class="node  " style="--w:158px"><span>input</span></div><div class="edge" style="flex:0 0 65px"></div><div class="tokens"><div class="node purple " style="--w:158px"><span>The</span></div><div class="node purple " style="--w:158px"><span>ticket</span></div><div class="node purple " style="--w:158px"><span>is</span></div><div class="node purple " style="--w:158px"><span>urgent</span></div><div class="node purple " style="--w:158px"><span>…</span></div></div></div><p class="caption" style="margin:12px 0 40px 222px">writes the answer one token at a time · seconds</p><div class="flow-row"><p class="label tone blue">System One</p><div class="node  " style="--w:158px"><span>input</span></div><div class="edge" style="flex:0 0 65px"></div><div class="node blue " style="--w:195px"><span>one pass</span></div><div class="edge" style="flex:0 0 65px"></div><p class="note">urgent: <span class="tone blue">p(yes)</span><br>team: <span class="tone blue">p(each option)</span></p></div><p class="caption" style="margin:12px 0 0 222px">scores every allowed answer in one pass · milliseconds</p></div></div>
+<footer class="chapter">BACKWARDS</footer>
+</section>
+
+<section class="slide " id="overkill" aria-labelledby="overkill-title">
+<p class="year">2026</p>
+<div class="content" style="--top:222px"><h2 class="title" id="overkill-title">Perfect timing: LLMs were<br><span class="tone orange">overkill</span></h2>
+<div class="body" data-reveal style="--gap:62px"><div class="cards" style="--cols:5;--height:200px;--padding:20px;--panel-title:24px">
+<article class="panel blue prompt-card"><h3>Is it<br>urgent?</h3><p class="result"><span class="tone blue">decision</span></p></article>
+<article class="panel blue prompt-card"><h3>Which team<br>owns it?</h3><p class="result"><span class="tone blue">decision</span></p></article>
+<article class="panel green prompt-card"><h3>What's the<br>total?</h3><p class="result"><span class="tone green">value</span></p></article>
+<article class="panel green prompt-card"><h3>Days since<br>delivery?</h3><p class="result"><span class="tone green">value</span></p></article>
+<article class="panel purple prompt-card"><h3>Write the<br>reply</h3><p class="result"><span class="tone purple">text</span></p></article>
+</div><p class="underbar" style="width:80%">seconds and full LLM price, for a yes/no or a number</p></div></div>
+<footer class="chapter">BACKWARDS</footer>
+</section>
+
+<section class="slide " id="system-one-two" aria-labelledby="system-one-two-title">
+<p class="year">2026</p>
+<div class="content" style="--top:150px"><h2 class="title" id="system-one-two-title">Take System One work off the<br>giant LLM. Give it to <span class="tone blue">small,<br>fast models</span></h2>
+<div class="body" data-reveal style="--gap:55px"><div class="cards" style="--cols:2;--height:298px;--padding:28px;--panel-title:34px">
+<article class="panel blue "><h3>System One</h3><p class="muted">small, fast models</p><p class="result">decide<br>classify<br>extract<br><br><span class="tone blue">milliseconds</span></p></article>
+<article class="panel purple "><h3>System Two</h3><p class="muted">giant LLMs</p><p class="result">write<br>reason<br>plan<br><br><span class="tone purple">seconds</span></p></article>
+</div></div></div>
+<footer class="chapter">BACKWARDS</footer>
+</section>
+
+<section class="slide wide-labels" id="early" aria-labelledby="early-title">
+<p class="year">2026</p>
+<div class="content" style="--top:255px"><h2 class="title" id="early-title">Cloudflare was <span class="tone orange">not wrong, just<br>early</span></h2>
+<div class="body" data-reveal style="--gap:43px"><p class="note">With small, fast models, the network is the latency again.</p><div class="after"><div class="bar-row"><p class="label tone ">centralized GPU</p><div class="track" style="--bar-height:57px"><div class="segment " style="--size:40%" aria-hidden="true"></div><div class="segment blue" style="--size:13%" aria-hidden="true"></div><div class="segment " style="--size:40%" aria-hidden="true"></div></div></div>
+<div class="bar-row"><p class="label tone ">GPU near the user</p><div class="track" style="--bar-height:57px"><div class="segment " style="--size:6%" aria-hidden="true"></div><div class="segment blue" style="--size:13%" aria-hidden="true"></div><div class="segment " style="--size:6%" aria-hidden="true"></div></div></div></div></div></div>
+<footer class="chapter">BACKWARDS</footer>
+</section>
+
+<section class="slide " id="closed" aria-labelledby="closed-title">
+<p class="year">2026</p>
+<div class="content" style="--top:390px"><h2 class="title" id="closed-title">But Jev is closed source.<br>Cloudflare couldn't host it</h2></div>
+<footer class="chapter">BACKWARDS</footer>
+</section>
+
+<section class="slide " id="build-clef" aria-labelledby="build-clef-title">
+<p class="year">2026</p>
+<div class="content" style="--top:207px"><h2 class="title" id="build-clef-title">So Cloudflare built its own<br>version of Jev in about two<br>weeks</h2>
+<div class="body" data-reveal style="--gap:96px"><ol class="timeline" style="--cols:5"><li class=""><time>Sep 15</time><span>Jev ships</span></li><li class="orange"><time>Sep 18</time><span>first Cloudflare experiment</span></li><li class="orange"><time>Sep 25</time><span>decide to<br>build</span></li><li class="orange"><time>Sep 26–27</time><span>train</span></li><li class="blue"><time>Oct 1</time><span><span class="tone blue">ship Clef</span></span></li></ol></div></div>
+<footer class="chapter">BACKWARDS</footer>
+</section>
+
+<section class="slide " id="clef-api" aria-labelledby="clef-api-title">
+<p class="year">2026</p>
+<div class="content" style="--top:124px"><h2 class="title" id="clef-api-title"><span class="tone blue">Clef</span>: decisions over an API<br>call</h2>
+<div class="body" data-reveal style="--gap:49px"><div class="code-panel"><pre><code>const res = await env.AI.run(<span class="code-string">&quot;@cf/cloudflare/clef&quot;</span>, {
+  model: <span class="code-string">&quot;clef&quot;</span>,
+  state: <span class="code-string">&quot;Checkout has been failing for every customer for the last hour.&quot;</span>,
+  questions: {
+    urgent: { type: <span class="code-string">&quot;noul&quot;</span>, instructions: <span class="code-string">&quot;Is this request urgent?&quot;</span> },
+    team: { type: <span class="code-string">&quot;choice&quot;</span>, instructions: <span class="code-string">&quot;Which team should handle it?&quot;</span>,
+            criteria: { billing: <span class="code-string">&quot;...&quot;</span>, technical: <span class="code-string">&quot;...&quot;</span>, sales: <span class="code-string">&quot;...&quot;</span> } },
+  },
+})
+
+<span class="code-comment">// res.answers.urgent.noul  → probability it&#x27;s urgent</span>
+<span class="code-comment">// res.answers.team.choice  → highest-probability team</span></code></pre></div><p class="caption after">Open weights, Apache 2.0</p></div></div>
+<footer class="chapter">BACKWARDS</footer>
+</section>
+
+<section class="slide " id="clef-benchmark" aria-labelledby="clef-benchmark-title">
+<p class="year">2026</p>
+<div class="content" style="--top:236px"><h2 class="title" id="clef-benchmark-title">Same decision. Clef vs an LLM</h2>
+<div class="body" data-reveal style="--gap:78px"><div class="bar-row"><p class="label tone ">clef</p><div class="track" style="--bar-height:36px"><div class="segment blue" style="--size:4.603%" aria-hidden="true"></div><p class="value" style="--end:4.603%"><span class="tone blue">0.29s</span></p></div></div>
+<div class="bar-row"><p class="label tone ">glm-5.3</p><div class="track" style="--bar-height:36px"><div class="segment " style="--size:96.19%" aria-hidden="true"></div><p class="value" style="--end:96.19%">6.06s</p></div></div><div class="after" style="margin-top:64px"><div class="metrics" style="--cols:2;--measure:80px"><div><strong>20×</strong><p>faster</p></div><div><strong>83%</strong><p>cheaper per M input tokens · $0.24 vs $1.40 · no output charge</p></div></div></div></div></div>
+<footer class="chapter">BACKWARDS</footer>
+</section>
+
+<section class="slide " id="other-value" aria-labelledby="other-value-title">
+<p class="year">2026</p>
+<div class="content" style="--top:221px"><h2 class="title" id="other-value-title">So: what else do agents send<br>to an LLM that is <span class="tone orange">overkill</span>?</h2>
+<div class="body" data-reveal style="--gap:67px"><div class="cards" style="--cols:2;--height:251px;--padding:27px;--panel-title:30px">
+<article class="panel blue result-first"><h3>decisions → Clef ✓</h3><p class="result">Is it urgent?<br>Which team owns it?<br>Is this tool call safe?</p><p class="muted">a fixed set of answers you can list</p></article>
+<article class="panel green result-first"><h3>values → ?</h3><p class="result">What's the invoice total?<br>Which PR is this about?<br>When will it ship?</p><p class="muted">numbers, dates, IDs: no list of options</p></article>
+</div></div></div>
+<footer class="chapter">BACKWARDS</footer>
+</section>
+
+<section class="slide " id="clairic" aria-labelledby="clairic-title">
+<p class="year">2026</p>
+<div class="content" style="--top:194px"><h2 class="title" id="clairic-title"><span class="tone green">Clairic</span>: for answers you can't<br>list up front</h2>
+<div class="body" data-reveal style="--gap:62px"><div class="cards" style="--cols:4;--height:270px;--padding:24px;--panel-title:33px">
+<article class="panel green "><h3>extract</h3><p class="muted">invoice id</p><p class="result">"INV-20419"</p></article>
+<article class="panel green "><h3>compute</h3><p class="muted">14 × $95 + $120</p><p class="result">$1,450.00</p></article>
+<article class="panel green "><h3>estimate</h3><p class="muted">house price from comps</p><p class="result">$415k (80%:<br>$370k–$470k)</p></article>
+<article class="panel green "><h3>forecast</h3><p class="muted">tomorrow, from a series</p><p class="result">median + 80%<br>interval</p></article>
+</div><p class="caption" style="margin-top:73px">System One extraction model · one pass, no output tokens · every answer has a confidence score</p></div></div>
+<footer class="chapter">BACKWARDS</footer>
+</section>
+
+<section class="slide " id="clairic-api" aria-labelledby="clairic-api-title">
+<p class="year">2026</p>
+<div class="content" style="--top:145px"><h2 class="title" id="clairic-api-title"><span class="tone green">Clairic</span>: typed values from<br>unstructured data</h2>
+<div class="body" data-reveal style="--gap:45px"><div class="code-panel"><pre><code>const res = await env.AI.run(<span class="code-string">&quot;@cf/cloudflare/clairic&quot;</span>, {
+  model: <span class="code-string">&quot;clairic&quot;</span>,
+  state: <span class="code-string">&quot;INV-2291, issued 2026-09-02, net 30. 4 pallets at $250, shipping $80.&quot;</span>,
+  fields: {
+    invoice_number: { type: <span class="code-string">&quot;text&quot;</span> },
+    due_date: { type: <span class="code-string">&quot;date&quot;</span>, instructions: <span class="code-string">&quot;Issue date plus net days&quot;</span> },
+    total: { type: <span class="code-string">&quot;number&quot;</span>, decimals: 2, unit: <span class="code-string">&quot;USD&quot;</span> },
+  },
+})
+
+<span class="code-comment">// every answer is a valid value of its type, or null, with a confidence</span></code></pre></div></div></div>
+<footer class="chapter">BACKWARDS</footer>
+</section>
+
+<section class="slide " id="agent-cloud-complete" aria-labelledby="agent-cloud-complete-title">
+<p class="year">2026</p>
+<div class="content" style="--top:181px"><h2 class="title" id="agent-cloud-complete-title">Cloudflare became a <span class="tone orange">neolab</span>.<br>Now the agent cloud is<br>complete</h2>
+<div class="body" data-reveal style="--gap:65px"><div class="cards" style="--cols:5;--height:213px;--padding:8px;--panel-title:25px">
+<article class="panel orange center flat"><span class="mark-check" aria-label="Ready">✓</span><h3>infrastructure</h3><p class="muted">network + GPUs</p></article>
+<article class="panel orange center flat"><span class="mark-check" aria-label="Ready">✓</span><h3>compute</h3><p class="muted">Workers, Durable Objects, Containers</p></article>
+<article class="panel orange center flat"><span class="mark-check" aria-label="Ready">✓</span><h3>storage</h3><p class="muted">KV, R2, D1</p></article>
+<article class="panel orange center flat"><span class="mark-check" aria-label="Ready">✓</span><h3>models</h3><p class="muted">Kimi, GLM, DeepSeek</p></article>
+<article class="panel orange center feature"><span class="mark-check" aria-label="Ready">✓</span><h3><span class="tone orange">neolab</span></h3><p class="muted"><span class="tone blue">Clef</span>, <span class="tone green">Clairic</span></p></article>
+</div><p class="underbar">the agent cloud</p></div></div>
+<footer class="chapter">BACKWARDS</footer>
+</section>
+
+<section class="slide divider" id="forwards" aria-labelledby="forwards-title">
+<div class="content" style="--top:241px"><h2 class="statement" id="forwards-title">Forwards<span class="tone orange">.</span></h2><p class="subhead">What can we build with it?</p></div>
+</section>
+
+<section class="slide " id="ci-demo" aria-labelledby="ci-demo-title">
+<div class="content" style="--top:191px"><h2 class="title" id="ci-demo-title">Demo: an agent that triages<br>red CI</h2>
+<div class="body" data-reveal style="--gap:62px"><blockquote class="prompt">“CI is red on PR #4182. Why did it fail, and should I rerun it or fix the code?”</blockquote><div class="after" style="margin-top:47px"><div class="triptych orange"><div><strong>40 tools</strong><p>GitHub, CI, issues, deploys, logs</p></div><div><strong>PR #4182</strong><p>two red jobs: one real bug, one flaky test</p></div><div><strong>the agent</strong><p>Pi, an open-source agent harness, in a Durable Object</p></div></div></div></div></div>
+<footer class="chapter">FORWARDS</footer>
+</section>
+
+<section class="slide " id="usual-agent" aria-labelledby="usual-agent-title">
+<div class="content" style="--top:190px"><h2 class="title" id="usual-agent-title">The usual agent: the big LLM<br>drives every step</h2>
+<div class="body" data-reveal style="--gap:67px"><div class="flow"><div class="node purple " style="--w:158px"><span>LLM</span></div><div class="edge " aria-hidden="true"></div><div class="node orange " style="--w:158px"><span>get_pr</span></div><div class="edge " aria-hidden="true"></div><div class="node purple " style="--w:158px"><span>LLM</span></div><div class="edge " aria-hidden="true"></div><div class="node orange " style="--w:158px"><span>failed jobs</span></div><div class="edge " aria-hidden="true"></div><div class="node purple " style="--w:158px"><span>LLM</span></div><div class="edge " aria-hidden="true"></div><div class="node orange " style="--w:158px"><span>two CI logs</span></div><div class="edge " aria-hidden="true"></div><div class="node purple " style="--w:158px"><span>LLM</span></div><div class="edge " aria-hidden="true"></div><div class="node orange " style="--w:158px"><span>test history</span></div><div class="edge " aria-hidden="true"></div><div class="node purple " style="--w:158px"><span>answer</span></div></div><div class="after" style="margin-top:62px"><div class="metrics" style="--cols:3;--measure:67px"><div><strong>5</strong><p>round trips to glm-5.3</p></div><div><strong>40</strong><p>tool schemas, every turn</p></div><div><strong>~8k</strong><p>tokens of raw log in context</p></div></div></div></div></div>
+<footer class="chapter">FORWARDS</footer>
+</section>
+
+<section class="slide " id="agent-system-one" aria-labelledby="agent-system-one-title">
+<div class="content" style="--top:188px"><h2 class="title" id="agent-system-one-title">The same agent, with <span class="tone blue">System<br>One</span></h2>
+<div class="body" data-reveal style="--gap:67px"><div class="flow"><div class="node blue " style="--w:158px"><span>clef-flash</span><small>prunes 40 → 10 tools</small></div><div class="edge " aria-hidden="true"></div><div class="node green " style="--w:158px"><span>clairic</span><small>fills tool args</small></div><div class="edge " aria-hidden="true"></div><div class="node orange " style="--w:158px"><span>your code</span><small>calls the picked tools with Clairic's args</small></div><div class="edge " aria-hidden="true"></div><div class="node green " style="--w:158px"><span>clairic</span><small>reads each log</small></div><div class="edge " aria-hidden="true"></div><div class="node purple " style="--w:158px"><span>answer</span></div></div><div class="after" style="margin-top:70px"><div class="metrics" style="--cols:3;--measure:67px"><div><strong>1</strong><p>round trip to glm-5.3</p></div><div><strong>10</strong><p>tool schemas, picked by Clef</p></div><div><strong>6</strong><p>typed log fields, no raw log</p></div></div></div></div></div>
+<footer class="chapter">FORWARDS</footer>
+</section>
+
+<section class="slide demo" id="ci-trace" aria-labelledby="ci-trace-title">
+<div class="content" style="--top:32px"><h2 class="title" id="ci-trace-title">CI triage agent · a Durable Object running Pi</h2>
+<div class="body" data-reveal style="--gap:22px"><p class="prompt">CI is red on PR #4182. Why did it fail, and should I rerun it or fix the code?</p><div class="traces after"><article class="trace-panel purple"><h3>all-LLM</h3><p class="caption">glm-5.3 sees all 40 tools and every raw result</p><div class="metrics" style="--cols:4;--measure:32px"><div><strong>25.4s</strong><p>time</p></div><div><strong>$0.0230</strong><p>cost</p></div><div><strong>6</strong><p>LLM calls</p></div><div><strong>39,374</strong><p>LLM tokens</p></div></div><div class="trace-chart"><div class="trace-row"><span>glm-5.3</span><div class="trace-track" aria-hidden="true"><i class="purple" style="--start:0%;--size:5.357%"></i></div></div><div class="trace-row"><span>2 tools in parallel</span><div class="trace-track" aria-hidden="true"><i class="orange" style="--start:5.357%;--size:0.7143%"></i></div></div><div class="trace-row"><span>glm-5.3</span><div class="trace-track" aria-hidden="true"><i class="purple" style="--start:6.071%;--size:8.214%"></i></div></div><div class="trace-row"><span>list_failed_jobs</span><div class="trace-track" aria-hidden="true"><i class="orange" style="--start:14.29%;--size:1.071%"></i></div></div><div class="trace-row"><span>glm-5.3</span><div class="trace-track" aria-hidden="true"><i class="purple" style="--start:15.36%;--size:30.36%"></i></div></div><div class="trace-row"><span>get_ci_logs</span><div class="trace-track" aria-hidden="true"><i class="orange" style="--start:45.71%;--size:1.071%"></i></div></div><div class="trace-row"><span>glm-5.3</span><div class="trace-track" aria-hidden="true"><i class="purple" style="--start:46.79%;--size:6.429%"></i></div></div><div class="trace-row"><span>get_ci_logs</span><div class="trace-track" aria-hidden="true"><i class="orange" style="--start:53.21%;--size:1.071%"></i></div></div><div class="trace-row"><span>glm-5.3</span><div class="trace-track" aria-hidden="true"><i class="purple" style="--start:54.29%;--size:28.93%"></i></div></div><div class="trace-row"><span>get_test_history</span><div class="trace-track" aria-hidden="true"><i class="orange" style="--start:83.21%;--size:1.071%"></i></div></div><div class="trace-row"><span>glm-5.3</span><div class="trace-track" aria-hidden="true"><i class="purple" style="--start:84.29%;--size:6.429%"></i></div></div></div><div class="trace-axis"><span>0s</span><span>7s</span><span>14s</span><span>21s</span><span>28s</span></div><p class="trace-result">Two separate failures. Unit tests flag the <span class="tone orange">30s backoff cap</span>.</p></article><article class="trace-panel blue"><h3>System One first, LLM last</h3><p class="caption">clef picks tools · clairic reads logs · one LLM call</p><div class="metrics" style="--cols:4;--measure:32px"><div><strong>8.1s</strong><p>time</p></div><div><strong>$0.0064</strong><p>cost</p></div><div><strong>1</strong><p>LLM call</p></div><div><strong>1,883</strong><p>LLM tokens</p></div></div><div class="trace-chart"><div class="trace-row"><span>clef · pick tools</span><div class="trace-track" aria-hidden="true"><i class="blue" style="--start:0%;--size:0.8929%"></i></div></div><div class="trace-row"><span>clairic · read prompt</span><div class="trace-track" aria-hidden="true"><i class="green" style="--start:0.9286%;--size:1%"></i></div></div><div class="trace-row"><span>9 tools in parallel</span><div class="trace-track" aria-hidden="true"><i class="orange" style="--start:1.964%;--size:0.8929%"></i></div></div><div class="trace-row"><span>clairic · integration</span><div class="trace-track" aria-hidden="true"><i class="green" style="--start:2.857%;--size:2.571%"></i></div></div><div class="trace-row"><span>clairic · unit tests</span><div class="trace-track" aria-hidden="true"><i class="green" style="--start:2.857%;--size:4.107%"></i></div></div><div class="trace-row"><span>glm-5.3</span><div class="trace-track" aria-hidden="true"><i class="purple" style="--start:6.964%;--size:21.96%"></i></div></div></div><div class="trace-axis"><span>0s</span><span>7s</span><span>14s</span><span>21s</span><span>28s</span></div><p class="trace-result">Jitter added after capping the base makes the final backoff exceed 30s (32,000ms vs 30,000ms). The captured demo identified a genuine bug.</p></article></div><div class="legend after"><span class="blue">clef</span><span class="green">clairic</span><span class="purple">LLM</span><span class="orange">tool</span></div><p class="caption" style="margin-top:10px">Recorded demo snapshot · timing segments redrawn approximately from the visible trace</p></div></div>
+</section>
+
+<section class="slide " id="ci-results" aria-labelledby="ci-results-title">
+<div class="content" style="--top:178px"><h2 class="title" id="ci-results-title">Same answer. A fraction of the<br>LLM</h2>
+<div class="body" data-reveal style="--gap:64px"><div class="bar-row"><p class="label tone purple">all-LLM</p><div class="track" style="--bar-height:36px"><div class="segment purple" style="--size:9.444%" aria-hidden="true"></div><div class="segment purple" style="--size:8.333%" aria-hidden="true"></div><div class="segment purple" style="--size:26.11%" aria-hidden="true"></div><div class="segment purple" style="--size:37.22%" aria-hidden="true"></div><div class="segment purple" style="--size:14.44%" aria-hidden="true"></div></div><p class="value">17.2s</p></div>
+<div class="bar-row"><p class="label tone blue">System One</p><div class="track" style="--bar-height:36px"><div class="segment blue" style="--size:1.778%" aria-hidden="true"></div><div class="segment green" style="--size:1.167%" aria-hidden="true"></div><div class="segment green" style="--size:6.111%" aria-hidden="true"></div><div class="segment purple" style="--size:42.06%" aria-hidden="true"></div></div><p class="value">9.2s</p></div><div class="after" style="margin-top:56px"><div class="metrics" style="--cols:4;--measure:67px"><div><strong>1.9×</strong><p>faster · 16.6s → 8.7s</p></div><div><strong>−72%</strong><p>cost · $0.0215 → $0.0060</p></div><div><strong>5 → 1</strong><p>LLM calls</p></div><div><strong>−94%</strong><p>LLM tokens · 31k → 1.9k</p></div></div></div><div class="legend" style="margin-top:68px"><b>Median of 10 triage runs per mode ·</b><span class="blue">clef</span><span class="green">clairic</span><span class="orange">tools</span><span class="purple">LLM</span></div></div></div>
+<footer class="chapter">FORWARDS</footer>
+</section>
+
+<section class="slide " id="use-cases" aria-labelledby="use-cases-title">
+<div class="content" style="--top:78px"><h2 class="title" id="use-cases-title">What people are building with<br>Clef and Clairic</h2>
+<div class="body" data-reveal style="--gap:45px"><div class="cards" style="--cols:3;--height:140px;--padding:18px;--panel-title:27px">
+<article class="panel blue "><h3>agent guardrails</h3><p class="muted">block unsafe tool calls before they run</p></article>
+<article class="panel blue "><h3>agent drift</h3><p class="muted">flag when an agent starts behaving differently</p></article>
+<article class="panel blue "><h3>signup fraud</h3><p class="muted">score suspicious emails at the edge, in a Worker</p></article>
+<article class="panel blue "><h3>code review</h3><p class="muted">classify MR changes for automatic approval</p></article>
+<article class="panel blue "><h3>search routing</h3><p class="muted">pick the right sources before retrieval</p></article>
+<article class="panel blue "><h3>game parsers</h3><p class="muted">turn loose language into valid commands</p></article>
+<article class="panel green "><h3>web pages → data</h3><p class="muted">browser agents read prices, dates and specs off a page, with the source</p></article>
+<article class="panel green "><h3>ops tickets</h3><p class="muted">circuit IDs, capacity, deadlines; low confidence goes to a human</p></article>
+<article class="panel green "><h3>support claims</h3><p class="muted">order, damage, amount paid, days since delivery, from one email</p></article>
+</div><div class="legend after"><span class="blue">Clef</span><span class="green">Clairic</span></div></div></div>
+<footer class="chapter">FORWARDS</footer>
+</section>
+
+<section class="slide divider" id="onwards" aria-labelledby="onwards-title">
+<div class="content" style="--top:235px"><h2 class="statement" id="onwards-title">Onwards<span class="tone orange">.</span></h2><p class="subhead">What are you going to build?</p></div>
+</section>
+
+<section class="slide" id="tolstoy" aria-label="Quotation by Leo Tolstoy, &lt;cite&gt;“Three Questions”&lt;/cite&gt;">
+<div class="content" style="--top:170px"><blockquote class="quote">“Remember then: there is only<br>one time that is important –<br>Now! It is the most important<br>time because it is the only<br>time when we have any power.”</blockquote><p class="attribution">– Leo Tolstoy, <cite>“Three Questions”</cite></p></div>
+</section>
+</div>
+</main>
+<nav id="controls" aria-label="Slide controls" hidden>
+  <button id="previous" type="button" title="Left arrow">Previous</button>
+  <output id="position" aria-live="polite"></output>
+  <button id="next" type="button" title="Right arrow or Space">Next</button>
+  <button id="fullscreen" type="button" title="F">Fullscreen</button>
+</nav>
+<script>
+  const viewport = document.querySelector("#viewport");
+  const stage = document.querySelector("#slides");
+  const slides = Array.from(stage.querySelectorAll(".slide"));
+  const controls = document.querySelector("#controls");
+  const previous = document.querySelector("#previous");
+  const next = document.querySelector("#next");
+  const fullscreen = document.querySelector("#fullscreen");
+  const position = document.querySelector("#position");
+  let current = 0;
+
+  function showSlide(index) {
+    current = Math.max(0, Math.min(index, slides.length - 1));
+    slides.forEach((slide, number) => { slide.hidden = number !== current; });
+    position.textContent = (current + 1) + " / " + slides.length;
+    previous.disabled = current === 0;
+    next.disabled = current === slides.length - 1;
+  }
+
+  function fitStage() {
+    const scale = Math.min(viewport.clientWidth / stage.offsetWidth, viewport.clientHeight / stage.offsetHeight);
+    stage.style.setProperty("--scale", scale);
+  }
+
+  function toggleFullscreen() {
+    const transition = document.fullscreenElement
+      ? document.exitFullscreen()
+      : document.documentElement.requestFullscreen();
+    transition.catch(() => {});
+  }
+
+  document.documentElement.classList.add("presenting");
+  controls.hidden = false;
+  fullscreen.hidden = !document.fullscreenEnabled;
+  showSlide(0);
+  fitStage();
+  new ResizeObserver(fitStage).observe(viewport);
+  previous.addEventListener("click", () => showSlide(current - 1));
+  next.addEventListener("click", () => showSlide(current + 1));
+  fullscreen.addEventListener("click", toggleFullscreen);
+
+  document.addEventListener("keydown", event => {
+    if (event.ctrlKey || event.metaKey || event.altKey || event.defaultPrevented) return;
+    if (event.target.closest("input, textarea, select, [contenteditable]")) return;
+    const key = event.key.toLowerCase();
+    if (key === " " && event.target.closest("a, button")) return;
+    switch (key) {
+      case "arrowright":
+      case "pagedown":
+      case " ": showSlide(current + 1); break;
+      case "arrowleft":
+      case "pageup": showSlide(current - 1); break;
+      case "home": showSlide(0); break;
+      case "end": showSlide(slides.length - 1); break;
+      case "f": if (document.fullscreenEnabled) toggleFullscreen(); break;
+      default: return;
+    }
+    event.preventDefault();
+  });
+</script>
+<script>
+  const logo = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEoAAAAoCAYAAABZ7GwgAAAGGUlEQVR42u2aSYxUVRSGv/uqqqmmG2mGFsEoGAQHUBQMUUmMC4lz0MSBmDjLggQWLhwSNW5IXBl2LowTunKMMdEYSUyMLEQXOLQgCcYBaRW7m8aeauj3npv/Jic3rwYq0hZYL3mprldvuPc//zn/f89rNzU5RmdrvEUdCDpAdYDqANXGW76NxvIIsBlYDMwDEh1PFdAC8BGwE/hmpgfn2kD1ngPuB+YC08A4EOvvSIAVgBxwpq75EtgNPPt/AOou4CVgNvAHMGwYhGGUM2UiVRYsF3CeYZ+drkDtAJ4A/gR+F1hOYOSAqgHNHvcgTupztX6/EfjkdAPqY+A64AulUqJUy+uz5li1xwIuDxxTTVtyssGaadW7B9gI/KAJFgRUXixydXafjpHAmhTQ48CgAnDh6cCom4B3lG4lU4NsSjWzpebTK6ID5msvnOqMekWTGJeiJUHRPqEAC2C7HdXxD04VoM7NOPaoon1QE8yZZ6ctPCMVwLlgLt8DtwLr2zX1LgbuAFYCFwA/AoeBx/T7Efmk3zTBJKg9roXUwzAyJ7aOAGvEqjvbzZk/DTwuiU+BQ1KgHuAqpVoJGDORT1oEyZ+fBkrodM9Uab2o3Ri1A3hShnHSSL2vO2cAXcDfQFlR9xLvWgApi1nOsHQWUAFWAQ8Cr7VDjdoOPCWpH9EAfRr4qJfkdWJTT9IMJoVKlrZQv/xcKkYNAa79rxn1FbAW2Kc089u0WJQEdSRqwA4XAOPM8Ua1KjXM6tGiug/YCrwAfAicDfyl+rl1phi1AjhLktxlUi5Wek2fAEgE9arZIu8MSJ7FY0A/8JN+26bnnwMsBdYBWyQ0O2cCqHWK0ISReydxcMYEJmYxm5jIu4w0a7R0yXLqfg3o62If0A3cYth9RLXrqNaVBxTk7cAocPXJBOqoBlYxTtgZ1XHGdTvTT/JLlTgAKqmxx6blUtVeMXUo1rG8vncD+wXOeuB8iUhk7gnwnVKwF9gDPHSy7EE/8IvSrmwYhFn9hwyYDppxtWpTlhWIgqBa71QWYEUtjq/QOdfIskwY65LTnCOBPSCD/LLScfe/AdRG4DJgk2Q/1sPCicWiehz0kZzpJzVStKy6FhtmYBjtVMAXAe8B3+r3qrmubFQ3NuvLIvAzMAd4E7hcBGhJ9ZYDb8tx+6XHMDBkHu6CSFfNhDygvaaGNeORbB0La5pn2Czdd0TNuy3BuPfJ8B4PlkyRyQRkY9YArwb3aBqozcCLou6wPNGQiqaffFiTyvq+IgAvrpNqLoNl9tioFK1gUtmn0SHgeeD9jPHfDryhcc/R9ZEZ06+mzkZi5X1Z96oH1CZdEMtUxqpJkRjTFYCUml5RL/C5Aaqo8w7LwRcCdhCwxprHHkV8UPfxaVlU4X63ATsf1jpzvsmIqo7drL9nS6DWAruAB5oFaiXwllqtB0yxzmW8HbEsmVKhHwUuof23PZprRdZhrToQlzYL1C7gXrVFUpM2kWFSuLgNU2bCCEZJA0lVV8oZbAqLuD13UEHoMs8pAa9L6uv5vQ0aw5UBo/qAZbpPXs/uFdNuAPY2Ur3zdNPRoJfdY3xMIZhoagznlI6vNiYzJ8WcMspXa82XGuZWNfhUwBdNcIrA3VLjgzW6GtuABQpSf9C/cvJb40apS/q+pBl7sEFG7aAZdNWYPFfnJUBF51f08sCDWgjMZ9KEEY6MQc3JTE4HE10KfK3f/LZKKr1M0u+d+fGM9o4TS63AdCugDYFaIbnNBU47qbEgdQGrULQXGmak5hUTgccKWZWYcVWMWawK8KoUzIllc8XeAeAifVYE0GwV8YkMz2fnkDPZ05dlYbKAWhi8FalXj9Jg7WXXbseCnnhXxiDjoLXrRaNsrk3MfT2jPDvmmo4BwDM671OJyZCCVjbMTIIAOROIvPbJZoDq0wDs0iNnmm1pjRV/yJaw/5Sv085N6yyYXYYzL2oyXdr3qnBvFnuuF0gLxKqySec0YLM1yfN07kgzQA2ot+1RjoIuQNpinztp4Zoo6Ev5mjkioBZL+QBuU9H2htizr1wjE6LghWpJ892fpaSu86+Jnf+P6gDVAaoD1Km//QPGHiA2LP1M9gAAAABJRU5ErkJggg==";
+  for (const slide of slides) {
+    const mark = new Image();
+    mark.className = "mark";
+    mark.alt = "";
+    mark.src = logo;
+    slide.prepend(mark);
+  }
+</script>
+<script>
+  const maps = {"sites-2010":{"w":1045,"h":432,"gray":[[162.6,11.7],[172.9,11.8],[183.2,11.8],[235.0,11.7],[245.5,11.8],[255.8,11.8],[266.0,11.7],[401.0,11.7],[411.1,11.8],[431.9,11.8],[442.3,11.8],[680.6,11.7],[753.2,11.8],[773.9,11.8],[784.3,11.8],[805.0,11.7],[815.2,11.8],[846.5,11.8],[856.9,11.8],[877.5,11.6],[929.4,11.7],[214.4,11.8],[297.1,11.9],[359.4,12.0],[369.8,11.9],[380.0,11.8],[390.6,11.8],[421.6,12.0],[452.9,11.9],[763.6,11.8],[794.9,11.9],[825.9,11.9],[836.0,11.8],[59.0,22.0],[69.2,22.1],[79.8,22.1],[89.9,22.1],[152.1,22.1],[204.0,22.2],[214.2,22.1],[224.8,22.1],[245.5,22.1],[255.8,22.1],[276.7,22.0],[286.9,22.1],[297.2,22.1],[307.6,22.0],[318.0,22.2],[369.8,22.1],[380.1,22.1],[390.6,22.0],[400.8,22.1],[411.2,22.1],[421.8,22.1],[432.1,22.1],[442.2,22.1],[587.4,22.0],[597.8,22.1],[722.1,22.1],[742.8,22.1],[753.1,22.1],[763.8,22.1],[774.0,22.0],[784.3,22.0],[794.8,22.1],[804.9,22.1],[815.2,22.1],[825.8,22.1],[836.1,22.1],[846.5,22.1],[856.9,22.1],[867.2,22.1],[877.7,22.0],[887.9,22.1],[898.2,22.1],[908.7,22.0],[919.1,22.1],[929.3,22.0],[939.7,22.0],[950.1,22.0],[960.7,22.0],[970.9,22.1],[7.0,32.4],[59.0,32.6],[69.5,32.5],[79.7,32.4],[90.0,32.4],[100.5,32.5],[110.8,32.4],[121.0,32.4],[131.5,32.5],[142.0,32.4],[152.1,32.5],[162.5,32.5],[173.0,32.6],[183.5,32.5],[193.5,32.5],[204.0,32.6],[214.5,32.5],[224.9,32.5],[235.0,32.4],[245.5,32.5],[255.8,32.6],[266.0,32.4],[276.6,32.5],[318.0,32.6],[328.3,32.5],[369.9,32.5],[380.0,32.7],[390.5,32.5],[400.9,32.5],[411.2,32.6],[421.5,32.5],[566.6,32.4],[577.0,32.5],[587.5,32.5],[597.9,32.4],[608.0,32.6],[618.5,32.5],[629.0,32.4],[649.5,32.5],[659.9,32.5],[670.2,32.4],[680.6,32.5],[691.0,32.5],[701.5,32.5],[711.6,32.5],[722.0,32.6],[742.9,32.5],[753.2,32.4],[763.5,32.6],[774.0,32.4],[784.4,32.3],[794.7,32.5],[805.0,32.3],[815.5,32.5],[826.0,32.4],[836.0,32.4],[846.5,32.5],[856.9,32.5],[867.1,32.7],[877.5,32.5],[888.0,32.4],[898.2,32.6],[908.5,32.5],[919.0,32.5],[929.5,32.5],[939.8,32.4],[950.1,32.5],[960.5,32.5],[970.9,32.4],[981.2,32.4],[991.5,32.5],[1001.9,32.5],[1012.3,32.5],[1022.5,32.5],[1033.1,32.5],[59.0,43.0],[69.2,42.8],[79.7,43.0],[89.9,42.9],[100.3,42.9],[110.9,42.9],[121.1,42.9],[131.3,43.0],[141.8,42.9],[152.1,42.9],[162.5,42.9],[172.9,42.9],[183.3,43.0],[193.7,43.0],[203.9,42.9],[214.3,43.0],[224.8,42.9],[235.1,42.9],[245.5,42.9],[255.9,42.9],[276.7,43.0],[286.9,42.9],[318.0,42.8],[328.3,43.0],[380.1,42.9],[390.4,43.0],[400.8,42.9],[463.1,42.9],[556.3,43.0],[566.7,43.0],[577.1,43.0],[587.5,42.9],[597.8,42.9],[608.0,43.0],[618.7,43.0],[628.9,42.9],[639.2,42.8],[649.6,43.0],[660.1,42.9],[670.3,43.0],[680.8,42.9],[690.9,42.9],[701.3,43.0],[711.7,43.0],[722.1,42.9],[732.4,43.0],[743.0,43.0],[753.1,42.9],[763.6,43.0],[773.9,42.9],[784.2,42.9],[794.8,42.9],[805.0,43.0],[815.3,43.0],[825.8,42.9],[836.1,42.9],[846.5,42.9],[856.9,42.9],[867.1,42.9],[877.6,43.0],[887.9,42.9],[898.3,43.0],[908.7,43.0],[919.1,42.9],[929.4,43.0],[939.8,42.9],[950.1,42.9],[960.5,42.9],[970.9,42.9],[981.1,42.9],[991.7,43.0],[1002.0,43.0],[1012.1,42.9],[1022.7,43.0],[1033.0,43.0],[48.5,53.4],[59.0,53.1],[69.2,53.2],[79.8,53.1],[90.0,53.1],[100.4,53.3],[110.9,53.1],[121.1,53.2],[131.5,53.2],[141.9,53.2],[152.1,53.2],[162.6,53.3],[172.9,53.2],[183.2,53.2],[193.8,53.2],[204.0,53.3],[214.3,53.2],[224.8,53.1],[235.1,53.1],[245.5,53.3],[297.1,53.2],[307.7,53.3],[318.1,53.2],[390.4,53.3],[535.7,53.4],[546.0,53.3],[556.3,53.3],[587.5,53.2],[597.9,53.2],[608.2,53.2],[618.5,53.2],[629.0,53.4],[639.1,53.2],[649.7,53.1],[660.1,53.2],[670.2,53.2],[680.8,53.2],[691.0,53.3],[701.4,53.2],[711.9,53.2],[722.1,53.2],[732.5,53.2],[742.9,53.2],[753.1,53.2],[763.8,53.1],[773.9,53.2],[784.2,53.2],[794.8,53.1],[805.1,53.1],[815.2,53.2],[825.9,53.1],[836.1,53.2],[846.5,53.2],[856.9,53.1],[867.1,53.1],[877.6,53.2],[888.0,53.2],[898.2,53.2],[908.8,53.1],[919.1,53.2],[929.4,53.2],[939.8,53.2],[950.1,53.2],[960.6,53.2],[981.2,53.2],[991.7,53.1],[1001.9,53.2],[1012.2,53.3],[69.4,63.6],[79.5,63.6],[142.0,63.6],[152.2,63.6],[162.5,63.6],[173.0,63.7],[193.5,63.6],[204.0,63.7],[214.5,63.6],[224.8,63.8],[235.0,63.7],[307.6,63.7],[318.0,63.7],[328.5,63.6],[338.6,63.6],[504.5,63.5],[556.4,63.8],[597.9,63.7],[608.0,63.6],[640.4,63.2],[649.6,63.7],[660.0,63.6],[670.3,63.6],[680.7,63.6],[691.0,63.6],[701.5,63.6],[711.9,63.8],[722.0,63.7],[732.5,63.6],[743.0,63.7],[753.1,63.7],[763.5,63.6],[774.0,63.6],[784.5,63.5],[794.6,63.6],[805.0,63.6],[815.4,63.6],[836.1,63.5],[856.8,63.6],[877.5,63.5],[888.0,63.7],[898.4,63.6],[908.5,63.6],[919.0,63.7],[981.1,63.7],[183.3,63.9],[245.5,63.7],[826.0,63.8],[846.5,63.7],[867.1,63.8],[152.0,74.0],[162.5,74.1],[172.9,73.9],[183.3,74.0],[193.7,74.0],[204.0,74.0],[214.2,73.9],[224.7,74.0],[235.0,74.0],[245.5,73.9],[255.8,74.0],[266.2,73.9],[276.7,74.0],[297.1,74.1],[307.6,74.0],[318.0,74.0],[328.3,74.0],[338.8,74.0],[349.0,74.0],[546.4,73.1],[556.2,73.9],[566.6,73.8],[597.9,73.9],[608.1,73.9],[640.6,74.6],[649.7,74.0],[660.0,74.0],[670.3,74.0],[680.7,74.0],[691.0,74.0],[701.4,74.0],[711.9,73.9],[722.1,73.9],[732.5,74.0],[742.9,73.9],[753.1,73.9],[763.7,74.0],[774.0,74.0],[784.3,74.0],[794.8,73.9],[805.0,74.0],[815.3,74.0],[826.0,74.0],[836.1,73.9],[846.4,74.0],[856.9,73.9],[867.2,73.9],[877.7,74.0],[888.0,74.0],[898.4,74.0],[908.7,74.0],[971.0,74.0],[981.1,73.9],[162.3,83.2],[173.3,82.9],[183.3,84.3],[193.6,84.5],[204.0,84.3],[214.4,84.4],[224.8,84.1],[235.0,84.3],[245.5,84.4],[255.9,84.2],[266.0,84.4],[276.6,84.5],[287.0,84.3],[297.2,84.2],[307.7,84.3],[318.0,84.4],[328.2,84.3],[338.8,84.2],[349.0,84.4],[359.5,84.4],[557.8,83.8],[566.0,84.3],[597.8,84.2],[608.0,84.3],[618.5,84.5],[628.9,84.4],[639.1,84.2],[649.5,84.4],[660.0,84.4],[670.2,84.3],[680.7,84.4],[691.0,84.4],[701.4,84.4],[711.9,84.2],[722.1,84.2],[732.5,84.5],[742.9,84.2],[753.1,84.3],[763.5,84.4],[774.0,84.3],[784.3,84.3],[794.9,84.1],[805.0,84.3],[815.4,84.4],[825.9,84.3],[836.1,84.3],[846.5,84.5],[857.0,84.4],[867.1,84.3],[877.5,84.5],[888.0,84.3],[898.2,84.3],[908.7,84.1],[919.1,84.2],[929.4,84.3],[183.1,94.9],[193.7,94.6],[204.0,94.7],[214.4,94.6],[224.8,94.9],[235.0,94.7],[245.4,94.8],[255.9,94.8],[266.1,94.8],[276.5,94.7],[286.8,94.2],[297.2,94.6],[307.6,94.6],[318.0,94.7],[328.3,94.5],[359.5,94.6],[558.0,95.0],[566.7,94.6],[587.7,94.8],[597.9,94.8],[608.0,94.7],[618.5,94.5],[628.9,94.9],[639.1,94.9],[649.6,94.7],[660.0,94.7],[670.3,94.9],[680.5,94.6],[691.0,94.7],[701.5,94.5],[711.8,94.7],[722.1,94.8],[732.5,94.5],[742.9,94.8],[753.1,94.7],[763.5,94.6],[773.9,94.8],[784.4,94.7],[794.8,94.7],[805.0,94.7],[815.5,94.6],[825.9,94.8],[836.1,94.8],[846.5,94.5],[857.0,94.7],[867.1,94.8],[877.5,94.5],[888.0,94.7],[898.4,94.7],[908.7,94.7],[919.0,94.7],[929.5,94.6],[577.1,95.3],[183.3,105.0],[193.7,105.0],[204.0,105.0],[214.4,105.0],[224.7,105.0],[235.0,105.0],[245.5,105.1],[255.8,105.1],[276.5,103.5],[307.8,104.5],[318.1,105.1],[338.8,105.0],[566.7,105.0],[577.0,105.0],[587.5,105.0],[597.5,104.6],[618.7,105.0],[628.9,104.9],[639.1,104.9],[649.7,105.0],[660.0,105.0],[670.3,105.0],[680.7,105.0],[691.0,105.0],[701.3,105.0],[711.8,105.1],[722.2,105.0],[732.5,105.0],[743.0,105.0],[753.3,105.0],[763.7,105.0],[774.0,105.0],[784.3,105.0],[794.7,105.0],[805.0,105.0],[815.4,105.0],[825.8,104.9],[836.1,105.1],[846.5,104.9],[856.9,105.1],[867.2,105.0],[877.7,105.0],[888.0,105.0],[898.3,105.0],[908.7,105.0],[929.4,105.0],[525.3,105.9],[162.5,114.3],[173.3,114.8],[183.4,115.4],[193.5,115.5],[203.6,115.4],[235.2,115.4],[245.5,115.5],[254.2,115.2],[319.6,114.9],[494.1,115.5],[525.3,115.3],[556.3,115.3],[577.0,115.5],[587.4,115.5],[618.6,115.4],[649.6,115.4],[660.0,115.5],[670.3,115.4],[680.6,115.5],[691.0,115.4],[701.5,115.5],[711.9,115.3],[722.0,115.3],[732.5,115.5],[742.9,115.5],[753.2,115.4],[763.6,115.2],[774.0,115.3],[784.5,115.5],[794.7,115.4],[805.0,115.3],[815.5,115.5],[825.9,115.5],[836.0,115.3],[846.5,115.5],[856.9,115.3],[867.1,115.3],[877.5,115.4],[888.0,114.7],[546.0,116.8],[255.9,125.8],[286.9,125.8],[183.3,126.0],[193.7,126.0],[203.1,125.9],[235.0,125.8],[245.5,125.9],[276.8,126.4],[295.7,126.8],[494.2,125.9],[566.8,125.9],[587.4,125.8],[618.6,125.8],[628.9,125.9],[639.1,125.9],[649.7,125.9],[660.1,125.9],[670.1,125.9],[680.8,125.9],[691.0,126.0],[701.5,125.9],[711.9,125.9],[722.1,125.9],[732.5,125.9],[742.9,125.9],[753.1,125.9],[763.8,125.9],[773.9,125.9],[784.2,125.9],[794.9,125.9],[805.0,125.8],[815.5,125.9],[825.9,125.9],[836.1,125.9],[846.5,125.7],[856.9,125.9],[194.2,135.8],[204.0,136.0],[214.2,136.5],[224.8,136.1],[255.8,136.2],[264.6,135.6],[288.2,134.8],[297.1,136.1],[504.5,136.1],[525.2,136.1],[535.7,136.0],[545.9,136.2],[628.9,136.1],[639.1,136.1],[649.7,136.0],[660.0,136.0],[670.2,136.1],[680.8,136.1],[691.0,136.0],[701.4,136.0],[711.8,136.2],[722.1,136.1],[732.5,136.1],[742.9,136.1],[753.1,136.2],[763.7,136.0],[774.0,136.1],[784.3,136.1],[794.7,136.0],[805.0,136.3],[815.2,136.1],[825.8,136.1],[836.1,136.1],[846.5,136.1],[856.9,136.1],[907.7,135.9],[193.7,146.6],[204.0,146.5],[214.5,146.5],[224.7,146.4],[255.9,146.5],[264.4,147.1],[494.0,146.6],[504.5,146.5],[515.0,146.4],[525.3,146.3],[535.5,146.5],[546.0,146.5],[556.5,146.5],[628.9,146.7],[639.2,146.4],[649.5,146.5],[660.0,146.5],[670.4,146.5],[680.5,146.5],[691.1,146.5],[701.5,146.5],[711.9,146.5],[722.0,146.4],[732.4,146.2],[742.9,145.0],[753.2,146.7],[763.5,146.5],[774.0,146.6],[784.4,146.5],[794.6,146.6],[805.0,146.5],[815.5,146.5],[826.0,146.4],[836.0,146.7],[846.5,146.5],[856.1,146.1],[898.5,146.5],[288.6,147.6],[204.0,157.0],[214.3,156.9],[224.7,157.0],[234.4,157.5],[494.1,156.9],[504.5,157.0],[514.9,156.9],[525.3,157.0],[535.7,157.0],[546.0,156.8],[556.2,156.9],[566.7,157.0],[577.0,157.0],[587.5,156.9],[596.3,157.4],[628.9,156.9],[639.1,156.9],[649.6,157.0],[670.2,156.8],[680.4,155.9],[691.0,157.0],[701.5,156.9],[711.9,156.9],[722.2,156.9],[754.8,156.5],[763.7,157.0],[773.9,156.9],[784.2,156.9],[794.8,156.9],[805.0,157.0],[815.3,157.0],[825.8,156.9],[836.1,156.9],[846.3,157.0],[856.7,157.1],[245.8,157.9],[214.3,167.1],[224.8,167.1],[235.1,167.2],[483.9,167.1],[494.1,167.1],[504.5,167.1],[514.9,167.1],[525.1,167.1],[535.5,167.1],[546.0,167.2],[556.3,167.2],[566.8,167.1],[577.1,167.2],[587.4,167.2],[597.9,167.1],[618.5,167.1],[628.9,167.1],[639.1,167.1],[649.7,167.1],[659.9,167.1],[692.4,167.5],[701.5,167.1],[711.9,167.1],[722.1,167.1],[754.1,167.5],[763.7,167.1],[774.0,167.2],[784.2,167.2],[794.8,167.1],[805.1,167.1],[815.4,167.2],[825.8,167.1],[836.1,167.2],[846.6,165.6],[856.9,167.1],[608.2,167.8],[731.7,167.8],[224.3,177.3],[235.0,175.8],[473.4,177.6],[484.0,177.6],[494.0,177.7],[504.5,177.7],[515.0,177.6],[525.1,177.8],[535.5,177.5],[546.0,177.6],[556.4,177.6],[566.7,177.7],[577.1,177.7],[587.5,177.5],[597.9,177.8],[608.0,177.6],[618.5,177.7],[639.1,177.7],[649.6,177.6],[660.0,177.6],[721.6,177.2],[732.5,176.0],[743.0,177.6],[753.3,177.6],[763.6,177.7],[774.0,177.7],[784.3,177.8],[794.7,177.7],[805.0,177.7],[815.3,177.6],[825.9,177.7],[867.1,177.7],[834.6,178.0],[743.5,187.6],[266.0,188.0],[318.0,188.0],[473.3,188.0],[483.8,187.9],[494.0,188.0],[504.5,187.9],[515.0,188.0],[525.3,188.0],[535.7,188.0],[546.0,188.0],[556.4,188.0],[566.7,188.0],[577.0,188.0],[587.5,188.0],[598.0,188.0],[608.1,188.0],[618.5,187.9],[639.1,187.9],[649.7,188.0],[660.0,188.0],[670.3,188.0],[680.6,188.0],[753.3,188.0],[763.7,188.0],[794.8,188.0],[805.0,188.0],[815.4,188.0],[836.1,188.1],[245.8,198.5],[256.0,198.3],[473.5,198.3],[483.9,198.2],[494.1,198.1],[504.5,198.5],[515.0,198.3],[525.1,198.1],[535.5,198.3],[546.0,198.2],[556.3,198.1],[566.8,198.1],[577.0,198.4],[587.4,198.2],[597.9,198.2],[608.1,198.1],[618.5,198.5],[628.9,198.1],[649.7,198.2],[660.0,198.2],[670.1,198.1],[742.5,197.5],[794.9,198.3],[825.9,198.2],[266.0,208.8],[276.6,208.6],[473.4,208.7],[484.0,208.7],[494.1,208.9],[504.5,208.6],[515.0,208.6],[525.2,208.9],[535.5,208.7],[546.0,208.8],[556.3,208.7],[566.8,208.7],[577.0,208.7],[587.5,208.8],[597.9,208.8],[608.1,208.7],[618.6,208.6],[628.9,208.8],[639.1,208.8],[649.7,208.7],[825.9,208.9],[276.7,219.0],[307.6,219.0],[318.0,219.0],[328.3,219.0],[338.7,219.0],[483.9,219.1],[494.1,219.1],[504.6,219.0],[515.0,219.0],[525.1,217.8],[536.1,218.2],[545.9,219.2],[556.2,219.1],[566.8,219.1],[577.0,219.0],[587.5,219.0],[597.9,219.1],[608.0,219.0],[618.6,219.0],[629.0,219.0],[639.1,219.1],[649.7,219.0],[660.0,219.0],[825.9,219.1],[742.1,220.1],[804.8,220.2],[295.7,228.8],[318.8,229.0],[328.3,229.4],[338.9,229.3],[349.0,229.3],[494.0,229.4],[504.5,229.5],[514.6,229.2],[546.0,229.3],[556.4,229.4],[566.6,229.3],[577.0,229.3],[587.5,229.5],[597.8,229.2],[608.1,229.2],[618.5,229.5],[629.0,229.4],[639.1,229.3],[649.5,229.5],[660.0,229.3],[753.1,229.2],[857.0,229.3],[877.5,229.4],[338.9,239.8],[856.9,239.8],[319.4,239.8],[328.1,239.9],[349.0,239.8],[359.5,239.9],[369.9,239.9],[556.2,239.9],[566.8,239.9],[577.1,239.9],[587.4,240.0],[597.9,239.9],[608.1,239.9],[618.5,239.9],[628.9,239.9],[639.2,239.9],[649.6,240.0],[297.2,250.0],[318.0,250.0],[328.2,250.1],[338.7,250.0],[349.1,250.1],[359.5,250.1],[369.9,250.1],[556.2,250.1],[566.8,250.1],[577.1,250.1],[587.5,250.1],[597.8,250.1],[608.2,250.1],[639.4,249.9],[836.1,250.1],[846.5,250.1],[856.9,250.1],[867.3,250.0],[877.7,250.0],[887.9,250.1],[307.7,250.9],[297.0,260.6],[307.6,260.5],[318.0,260.6],[328.4,260.5],[338.5,260.4],[349.1,260.5],[359.5,260.5],[370.0,260.6],[380.1,260.5],[390.5,260.5],[556.2,260.4],[566.5,260.5],[577.0,260.4],[587.5,260.5],[597.7,260.5],[608.0,260.4],[846.5,260.4],[867.1,260.5],[919.0,260.5],[815.5,261.4],[297.2,270.9],[307.6,270.8],[318.0,271.0],[328.3,271.0],[338.7,271.0],[349.1,270.9],[359.4,270.8],[369.9,270.9],[380.1,270.8],[390.6,270.8],[400.8,271.0],[411.3,270.9],[556.2,270.8],[566.8,270.9],[577.0,270.9],[587.5,270.9],[597.9,270.9],[608.1,270.9],[618.6,271.0],[629.0,271.1],[919.1,270.9],[929.4,271.0],[939.8,270.9],[950.0,270.9],[308.0,280.7],[318.1,281.1],[328.2,281.1],[338.8,281.1],[349.1,281.1],[359.6,281.2],[369.9,281.2],[380.1,281.1],[390.6,281.3],[400.9,281.2],[411.2,281.2],[566.7,281.1],[577.1,281.1],[587.4,281.2],[597.8,281.1],[608.1,281.1],[618.6,281.2],[628.9,281.1],[856.9,281.2],[929.4,281.2],[318.0,291.7],[328.5,291.5],[338.6,291.6],[349.0,291.6],[359.5,291.5],[370.0,291.6],[380.0,291.7],[390.5,291.6],[401.0,291.5],[411.1,291.7],[566.7,291.7],[577.0,291.6],[587.6,291.6],[597.7,291.7],[608.0,291.6],[618.5,291.5],[629.0,291.7],[929.5,291.5],[308.1,302.5],[318.0,302.0],[328.3,302.0],[338.7,302.0],[349.0,302.0],[359.3,302.0],[369.9,301.9],[380.1,302.1],[390.5,302.0],[401.0,302.0],[556.3,302.0],[566.7,302.0],[577.0,302.0],[587.3,302.0],[597.9,301.9],[608.0,302.0],[618.7,302.0],[628.9,301.9],[660.1,301.9],[888.0,302.0],[898.3,302.0],[908.7,302.0],[929.3,302.0],[318.0,312.3],[328.3,312.3],[338.8,312.3],[349.0,312.3],[359.4,312.4],[369.9,312.2],[380.1,312.2],[390.5,312.4],[401.0,312.3],[556.3,312.4],[566.7,312.2],[577.0,312.3],[587.5,312.4],[597.9,312.2],[608.1,312.2],[618.5,312.5],[649.8,312.3],[660.0,312.3],[877.6,312.5],[888.0,312.3],[898.3,312.3],[908.7,312.4],[919.0,312.3],[929.4,312.4],[939.8,312.3],[328.2,322.8],[338.8,322.8],[349.0,322.7],[359.5,322.6],[369.9,322.8],[400.9,322.8],[566.8,322.9],[577.1,322.8],[587.5,322.6],[597.9,322.4],[608.1,322.8],[618.6,322.5],[649.7,322.7],[857.0,322.7],[867.1,322.9],[877.6,322.8],[888.0,322.8],[898.2,322.8],[908.6,322.7],[919.0,322.7],[929.4,322.6],[939.9,322.7],[950.0,322.8],[318.0,333.0],[328.3,333.0],[338.7,333.0],[349.1,333.1],[359.4,333.0],[369.9,333.1],[566.7,333.0],[577.0,333.0],[586.8,333.0],[618.7,333.0],[649.7,333.0],[857.0,333.0],[867.3,333.0],[877.7,333.0],[888.0,333.0],[898.3,333.0],[908.7,333.0],[919.0,333.0],[929.3,333.0],[939.8,333.0],[950.1,333.1],[318.0,343.4],[328.5,343.5],[338.8,343.4],[349.1,343.5],[359.5,343.5],[369.9,343.2],[566.5,343.5],[577.0,343.2],[587.0,343.6],[857.1,342.6],[867.2,343.1],[877.5,343.5],[888.0,343.3],[898.4,343.3],[908.6,343.3],[919.0,343.3],[929.4,343.4],[939.7,343.5],[950.1,343.3],[960.5,343.5],[359.9,353.3],[369.9,353.8],[577.1,353.8],[597.8,353.8],[877.6,353.8],[898.2,353.8],[918.9,353.8],[329.0,353.5],[338.8,353.9],[349.0,352.2],[587.5,353.9],[867.9,353.6],[888.1,353.9],[908.8,353.9],[929.5,353.9],[939.9,353.9],[329.7,364.2],[337.5,364.0],[577.1,364.1],[919.1,364.1],[928.9,363.8],[328.5,374.5],[338.7,374.5],[318.1,375.7],[318.1,384.9],[328.2,385.0],[338.8,384.9],[317.9,395.2],[328.3,395.3],[1012.1,395.1],[307.6,405.6],[318.0,405.7],[307.7,416.0],[318.0,416.0],[307.6,426.2],[318.0,426.3]],"orange":[[572.1,57.9],[628.3,69.4],[534.1,80.8],[580.4,81.3],[523.3,87.7],[545.0,88.0],[167.9,96.2],[546.4,103.0],[291.3,109.1],[267.8,115.0],[603.2,118.0],[307.0,118.9],[509.2,119.8],[217.8,122.1],[167.7,128.4],[885.7,129.0],[922.1,135.2],[179.8,140.8],[277.0,141.9],[241.2,144.7],[869.8,150.0],[609.8,154.0],[742.2,158.5],[289.1,167.7],[679.2,169.7],[848.9,179.1],[65.7,182.4],[234.6,188.5],[729.8,189.5],[868.2,204.2],[809.1,206.9],[751.1,209.2],[529.8,230.7],[306.7,236.7],[818.8,247.6],[626.0,256.2],[827.4,272.4],[298.3,291.4],[385.9,328.9],[600.4,337.8],[853.6,356.5],[316.8,361.3],[955.2,363.0],[351.9,365.2],[1023.1,372.5],[937.3,375.8]],"white":[]},"sites-2023":{"w":1150,"h":471,"gray":[[179.4,9.7],[190.5,9.8],[201.8,9.5],[236.3,9.7],[258.8,9.7],[270.4,9.7],[281.6,9.7],[292.9,9.5],[327.2,9.6],[395.3,9.7],[406.6,9.7],[418.2,9.6],[429.5,9.8],[440.7,9.7],[452.3,9.6],[463.5,9.8],[474.8,9.6],[486.4,9.7],[497.5,9.8],[747.9,9.6],[827.6,9.7],[838.7,9.7],[850.4,9.7],[861.7,9.7],[872.9,9.6],[884.4,9.7],[895.6,9.7],[907.3,9.6],[918.5,9.8],[929.8,9.7],[941.4,9.7],[964.1,9.5],[1020.8,9.6],[65.5,21.2],[76.7,21.3],[88.2,21.2],[99.5,21.2],[167.7,21.3],[224.6,21.3],[236.3,21.4],[247.5,21.2],[270.4,21.3],[281.5,21.2],[304.4,21.3],[315.6,21.3],[327.2,21.4],[338.5,21.2],[349.8,21.3],[406.6,21.3],[418.2,21.3],[429.5,21.2],[440.6,21.3],[452.3,21.3],[463.5,21.2],[474.7,21.4],[486.4,21.3],[645.5,21.2],[657.0,21.2],[793.5,21.2],[816.3,21.4],[827.6,21.3],[838.8,21.2],[850.5,21.2],[861.6,21.3],[873.0,21.2],[884.5,21.2],[895.6,21.3],[907.2,21.3],[918.5,21.2],[929.6,21.3],[941.4,21.4],[952.5,21.2],[964.1,21.2],[975.5,21.2],[986.6,21.3],[998.3,21.4],[1009.5,21.2],[1020.8,21.4],[1032.5,21.2],[1043.5,21.2],[1055.0,21.3],[1066.5,21.2],[8.6,32.5],[65.5,32.5],[76.8,32.5],[88.2,32.5],[99.5,32.5],[111.0,32.5],[122.3,32.5],[133.8,32.5],[145.2,32.5],[156.5,32.5],[167.8,32.5],[179.3,32.6],[190.5,32.5],[201.8,32.5],[213.3,32.5],[224.8,32.5],[236.2,32.5],[247.5,32.5],[258.8,32.5],[270.3,32.6],[281.7,32.6],[292.8,32.5],[304.3,32.6],[349.8,32.5],[361.3,32.5],[406.7,32.6],[418.2,32.5],[429.4,32.5],[440.7,32.6],[452.2,32.5],[463.5,32.5],[622.8,32.5],[634.2,32.5],[645.5,32.5],[657.0,32.5],[668.3,32.6],[679.7,32.6],[691.2,32.5],[713.8,32.5],[725.3,32.6],[736.6,32.5],[747.8,32.5],[759.3,32.6],[770.7,32.6],[782.2,32.5],[793.5,32.5],[816.2,32.5],[827.5,32.5],[838.8,32.5],[850.3,32.6],[861.7,32.6],[872.8,32.5],[884.4,32.5],[895.8,32.5],[907.2,32.5],[918.5,32.5],[929.8,32.5],[941.2,32.5],[952.6,32.5],[964.1,32.5],[975.3,32.5],[986.8,32.5],[998.2,32.5],[1009.5,32.7],[1020.8,32.5],[1032.4,32.6],[1043.6,32.6],[1055.1,32.5],[1066.5,32.6],[1077.8,32.5],[1089.2,32.5],[1100.5,32.6],[1111.8,32.5],[1123.2,32.5],[1134.6,32.5],[65.5,43.8],[76.6,43.7],[88.3,43.7],[99.5,43.8],[110.9,43.9],[122.5,43.9],[133.6,43.7],[145.2,43.9],[156.5,43.8],[167.9,43.9],[179.5,43.9],[190.5,43.8],[201.9,43.9],[213.5,43.8],[224.6,43.8],[236.1,43.9],[247.5,43.8],[258.9,43.9],[270.4,43.7],[281.5,43.9],[304.5,43.8],[315.6,43.7],[349.8,43.8],[361.2,43.8],[418.1,43.9],[440.6,43.8],[509.1,44.0],[611.5,43.9],[633.1,44.0],[636.0,45.5],[656.9,43.9],[668.5,43.8],[679.5,44.0],[691.2,43.7],[702.5,43.9],[713.8,44.1],[725.3,43.9],[736.5,43.8],[747.9,43.9],[759.5,43.8],[770.5,43.9],[782.0,43.8],[793.5,43.8],[804.6,43.8],[816.2,43.8],[827.5,44.0],[838.7,43.9],[850.4,43.7],[861.5,43.8],[884.5,43.8],[895.5,43.8],[907.1,43.8],[918.5,43.8],[929.9,43.9],[941.3,43.8],[952.5,43.8],[964.1,43.9],[975.5,43.8],[986.6,43.8],[998.2,43.8],[1009.5,43.9],[1020.9,43.8],[1032.4,43.7],[1043.5,43.9],[1055.0,43.9],[1077.7,43.8],[1089.3,43.9],[1100.5,43.9],[1111.9,43.9],[1123.4,43.8],[1134.5,43.8],[429.5,44.0],[622.8,43.9],[873.0,44.0],[1066.5,44.0],[54.1,55.5],[65.5,55.2],[76.7,55.4],[88.3,55.4],[99.5,55.2],[111.0,55.4],[122.4,55.3],[133.6,55.3],[145.2,55.5],[156.4,55.3],[167.7,55.4],[179.4,55.4],[190.6,55.3],[202.0,55.5],[213.4,55.3],[224.7,55.4],[236.2,55.5],[247.5,55.2],[258.8,55.4],[270.3,55.4],[327.2,55.4],[338.5,55.2],[349.7,55.4],[429.4,55.3],[588.7,55.4],[600.2,55.4],[611.4,55.3],[657.1,55.5],[668.3,55.3],[679.6,55.4],[691.1,55.4],[710.7,61.8],[714.4,55.5],[725.3,55.3],[736.5,55.2],[747.9,55.5],[759.4,55.4],[770.6,55.3],[782.0,55.5],[793.4,55.4],[804.6,55.3],[816.3,55.4],[827.6,55.3],[838.7,55.4],[850.3,55.3],[861.6,55.4],[872.9,55.4],[884.4,55.3],[895.7,55.4],[907.3,55.4],[918.5,55.2],[929.8,55.5],[941.4,55.4],[952.6,55.4],[964.0,55.5],[975.4,55.3],[986.7,55.4],[998.2,55.5],[1009.5,55.2],[1020.7,55.4],[1032.4,55.4],[1043.6,55.3],[1055.1,55.5],[1077.7,55.4],[1089.3,55.4],[1100.5,55.2],[1111.8,55.4],[645.7,56.2],[76.7,66.6],[88.3,66.6],[156.4,66.7],[167.7,66.6],[179.4,66.6],[190.6,66.7],[202.0,66.5],[213.4,66.7],[224.6,66.7],[236.2,66.5],[247.5,66.7],[258.7,66.6],[270.2,66.7],[338.4,66.7],[349.7,66.6],[361.2,66.5],[372.6,66.6],[554.6,66.7],[611.6,66.7],[654.2,65.2],[668.3,66.7],[678.2,65.8],[725.3,66.7],[736.5,66.8],[747.9,66.5],[759.4,66.6],[770.6,66.7],[782.1,66.5],[793.4,66.7],[804.8,66.5],[816.2,66.5],[827.6,66.6],[838.8,66.5],[850.3,66.6],[861.6,66.7],[873.0,66.5],[884.4,66.7],[895.7,66.6],[907.2,66.5],[918.4,66.6],[929.8,66.5],[941.3,66.7],[952.6,66.7],[964.0,66.5],[975.4,66.7],[986.6,66.6],[998.2,66.5],[1009.4,66.7],[1077.7,66.6],[703.7,68.7],[167.7,78.1],[201.9,77.9],[736.5,78.1],[793.5,77.9],[804.6,78.1],[816.1,78.0],[827.5,77.9],[895.6,78.0],[907.1,77.9],[952.5,78.1],[986.6,78.2],[179.4,78.2],[190.5,78.2],[213.5,78.1],[224.6,78.2],[236.1,78.1],[247.5,78.1],[258.7,78.1],[270.4,78.1],[281.5,78.1],[292.9,78.0],[304.5,78.2],[327.1,78.1],[338.5,78.1],[349.9,78.1],[361.2,78.2],[372.5,78.1],[384.0,78.0],[564.2,76.7],[622.9,78.2],[668.5,78.1],[703.7,78.6],[713.6,78.2],[725.4,78.2],[747.9,78.1],[759.5,78.2],[770.5,78.1],[782.0,78.0],[838.9,78.0],[850.3,78.1],[861.5,78.0],[873.0,78.1],[884.5,78.0],[918.5,78.2],[929.8,78.1],[941.4,78.2],[964.0,78.1],[975.5,78.1],[998.2,78.1],[1066.5,78.1],[1077.6,78.2],[657.1,79.6],[179.2,88.9],[189.9,88.6],[213.4,89.3],[224.7,89.4],[236.2,89.5],[247.5,89.5],[258.7,89.4],[270.3,89.4],[281.6,89.4],[293.1,89.5],[304.4,89.4],[315.7,89.4],[327.0,89.5],[338.5,89.4],[349.8,89.5],[361.3,89.4],[372.5,89.5],[384.0,89.5],[395.3,89.4],[618.7,89.1],[657.0,89.5],[668.3,89.4],[679.7,89.4],[691.2,89.4],[702.4,89.5],[713.8,89.5],[725.2,89.5],[736.6,89.5],[747.8,89.5],[759.4,89.4],[770.6,89.5],[782.0,89.5],[793.4,89.5],[804.7,89.4],[816.2,89.5],[827.6,89.4],[838.8,89.5],[850.4,89.4],[861.7,89.4],[872.9,89.5],[884.3,89.4],[895.7,89.4],[907.2,89.5],[918.5,89.4],[929.8,89.5],[941.3,89.4],[952.6,89.4],[964.0,89.5],[975.3,89.5],[986.7,89.4],[998.2,89.5],[1009.5,89.5],[1020.8,89.5],[335.5,96.0],[201.7,100.6],[213.5,100.8],[224.7,100.7],[236.2,100.5],[247.5,100.9],[258.9,100.7],[270.3,100.7],[281.6,100.7],[292.8,100.8],[304.1,101.2],[315.7,100.6],[325.5,100.8],[349.8,100.7],[361.3,100.7],[395.4,100.7],[623.5,101.1],[634.3,100.9],[645.4,100.7],[657.0,100.7],[668.4,100.7],[679.7,100.9],[691.3,100.7],[702.5,100.8],[713.6,100.7],[725.3,100.7],[736.5,100.8],[747.9,100.8],[759.4,100.7],[770.6,100.8],[782.2,100.6],[793.4,100.7],[804.7,100.8],[816.2,100.6],[827.5,100.8],[838.7,100.8],[850.3,100.7],[861.5,100.8],[873.0,100.7],[884.4,100.7],[895.7,100.7],[907.3,100.7],[918.5,100.8],[929.8,100.7],[941.4,100.7],[952.6,100.7],[964.1,100.7],[975.5,100.8],[986.7,100.7],[998.3,100.7],[1009.5,100.8],[1020.8,100.6],[564.2,101.9],[616.5,103.0],[345.0,112.5],[202.0,112.3],[213.5,112.2],[224.7,112.3],[236.3,112.4],[250.4,111.0],[270.3,112.3],[281.6,112.3],[292.3,110.3],[338.6,112.3],[372.5,112.2],[587.0,112.5],[622.7,112.3],[634.3,112.3],[645.5,112.2],[656.8,112.1],[691.1,112.4],[702.5,112.2],[713.7,112.4],[725.3,112.3],[736.5,112.2],[747.9,112.2],[759.5,112.2],[770.5,112.2],[782.1,112.3],[793.5,112.2],[804.7,112.3],[816.3,112.3],[827.5,112.2],[838.7,112.3],[850.4,112.3],[861.5,112.2],[872.9,112.2],[884.5,112.1],[895.7,112.3],[907.3,112.3],[918.5,112.2],[929.9,112.2],[941.4,112.3],[952.5,112.2],[964.0,112.4],[975.5,112.2],[986.6,112.3],[998.2,112.3],[1020.8,112.4],[191.0,114.4],[198.5,117.1],[678.5,119.0],[980.0,123.0],[179.3,123.4],[190.2,123.9],[213.3,123.6],[224.8,123.5],[270.2,123.5],[280.2,123.6],[543.2,123.5],[611.5,123.6],[634.2,123.5],[645.5,123.6],[679.6,123.5],[713.8,123.5],[725.2,123.5],[736.6,123.5],[747.8,123.5],[759.2,123.5],[770.5,123.4],[782.0,123.5],[793.5,123.7],[804.8,123.5],[816.2,123.5],[827.5,123.5],[838.8,123.5],[850.2,123.5],[861.8,123.5],[873.1,123.5],[884.4,123.4],[895.8,123.5],[907.2,123.5],[918.4,123.5],[929.8,123.5],[941.3,123.6],[952.6,123.6],[964.0,123.5],[975.4,123.2],[351.3,123.6],[577.4,124.3],[600.0,124.5],[257.2,124.6],[201.7,135.0],[224.3,135.0],[258.9,135.1],[270.9,136.4],[281.7,133.3],[304.6,135.0],[543.1,135.0],[622.8,135.0],[645.5,135.0],[679.5,134.8],[691.2,135.0],[702.5,135.0],[713.8,134.9],[725.3,134.9],[736.5,134.9],[747.8,134.9],[759.5,135.0],[770.5,134.9],[782.1,134.9],[793.5,134.9],[804.6,134.8],[816.2,134.9],[827.5,134.9],[838.8,135.0],[850.4,134.8],[861.5,135.1],[872.9,135.0],[884.5,134.9],[895.6,134.8],[907.2,134.9],[918.5,135.0],[929.9,134.9],[941.4,134.8],[293.2,136.6],[224.7,146.4],[236.2,146.7],[247.6,146.3],[291.8,146.1],[327.3,146.7],[554.6,146.3],[577.3,146.3],[588.7,146.4],[600.1,146.5],[684.0,145.0],[692.0,145.7],[702.5,146.2],[713.7,146.4],[725.3,146.4],[736.5,146.2],[748.0,146.5],[759.4,146.4],[770.6,146.4],[782.2,146.5],[793.5,146.2],[804.7,146.4],[816.3,146.4],[828.1,147.2],[838.9,146.5],[850.3,146.4],[861.6,146.3],[873.0,146.5],[884.4,146.3],[895.7,146.3],[907.3,146.4],[918.5,146.2],[929.8,146.5],[941.4,146.3],[997.8,146.6],[213.3,147.2],[823.0,154.5],[836.0,156.5],[213.3,157.6],[224.7,157.6],[236.2,157.5],[247.5,157.8],[281.6,157.5],[543.3,157.6],[554.6,157.7],[565.8,157.5],[577.3,157.7],[588.6,157.6],[600.2,157.5],[611.4,157.6],[702.4,157.6],[713.8,157.5],[725.2,157.5],[736.6,157.7],[747.8,157.5],[759.3,157.6],[770.6,157.6],[782.0,157.5],[793.4,157.6],[804.9,157.5],[816.1,156.8],[839.3,157.7],[850.3,157.6],[861.7,157.7],[872.9,157.5],[884.4,157.6],[895.8,157.5],[907.2,157.5],[918.6,157.7],[929.8,157.5],[940.7,157.2],[986.7,157.6],[291.5,158.4],[316.9,158.2],[691.8,158.3],[332.9,160.2],[760.5,162.0],[224.6,169.2],[236.0,169.1],[247.5,169.1],[258.6,169.4],[316.0,167.0],[543.2,169.1],[554.5,169.2],[565.9,169.1],[577.4,169.3],[588.6,169.3],[600.2,169.2],[611.5,169.2],[622.7,169.3],[634.2,169.2],[645.5,169.2],[656.3,169.4],[691.2,169.3],[702.5,169.2],[713.5,169.1],[736.5,169.2],[747.7,168.3],[770.7,169.1],[782.0,169.1],[793.5,169.2],[802.4,168.4],[829.1,168.5],[838.7,169.1],[850.4,169.3],[861.5,169.1],[873.0,169.1],[884.5,169.2],[895.8,169.2],[907.3,169.3],[918.5,169.2],[929.9,169.2],[941.4,169.1],[270.7,169.7],[953.0,179.5],[87.0,176.0],[761.0,176.0],[236.2,180.5],[247.6,180.5],[258.7,180.4],[531.8,180.5],[543.1,180.5],[554.6,180.4],[565.8,180.5],[577.2,180.5],[588.7,180.4],[600.1,180.5],[611.4,180.4],[622.8,180.5],[634.2,180.5],[645.5,180.4],[657.0,180.5],[668.3,180.7],[679.6,180.4],[691.2,180.5],[702.4,180.3],[713.8,180.5],[725.2,180.5],[760.0,180.4],[770.6,180.4],[782.1,180.5],[793.4,180.5],[804.2,180.9],[827.8,180.5],[838.8,180.5],[850.3,180.4],[861.7,180.4],[873.0,180.5],[884.3,180.4],[895.8,180.5],[907.2,180.5],[918.5,180.5],[929.7,179.5],[272.5,183.0],[816.0,184.0],[247.2,191.7],[259.2,190.1],[520.5,191.8],[531.7,191.8],[543.3,191.6],[554.5,191.8],[565.7,191.6],[577.4,191.7],[588.6,191.7],[600.1,191.8],[611.5,191.8],[622.8,191.7],[634.3,191.7],[645.5,191.8],[656.9,191.8],[668.3,191.7],[679.5,191.8],[702.4,191.7],[713.7,191.7],[725.3,191.7],[793.4,191.6],[804.8,191.0],[827.5,191.8],[838.8,191.5],[850.3,191.7],[861.7,191.7],[873.0,191.7],[884.4,191.7],[895.7,191.6],[907.3,191.7],[917.8,191.7],[88.5,190.0],[735.7,192.8],[952.6,191.9],[315.5,193.8],[273.5,196.9],[816.5,198.0],[292.9,203.2],[349.8,203.4],[520.5,203.2],[531.7,203.3],[543.3,203.3],[554.5,203.2],[565.8,203.3],[577.4,203.3],[588.7,203.4],[600.1,203.4],[611.5,203.2],[622.7,203.3],[634.3,203.3],[645.5,203.2],[656.9,203.3],[668.4,203.3],[679.5,203.2],[702.5,203.2],[713.6,203.3],[725.3,203.3],[736.5,203.2],[747.8,203.4],[816.6,203.5],[827.6,203.3],[838.7,202.7],[873.1,203.4],[884.4,203.3],[898.4,202.8],[918.5,203.2],[961.0,207.5],[270.1,214.5],[281.7,214.5],[520.6,214.5],[531.8,214.5],[543.2,214.5],[554.6,214.6],[565.8,214.5],[577.3,214.6],[588.8,214.5],[600.0,214.5],[611.4,214.6],[622.8,214.5],[634.2,214.5],[645.6,214.6],[656.9,214.5],[668.2,214.5],[679.6,214.5],[691.2,214.5],[713.8,214.5],[725.2,214.5],[736.5,214.5],[816.0,214.2],[827.6,212.8],[873.0,214.5],[968.0,214.0],[903.5,217.0],[293.0,226.0],[304.4,225.8],[554.5,225.9],[577.5,226.0],[588.6,225.8],[611.5,225.8],[622.7,225.9],[634.3,226.0],[645.5,225.8],[656.9,225.9],[668.5,225.9],[679.5,226.0],[691.1,225.8],[713.7,225.9],[907.3,225.8],[520.5,226.0],[531.7,226.1],[543.2,226.1],[565.9,226.0],[600.1,225.8],[702.5,226.0],[304.4,237.4],[338.5,237.2],[361.4,237.3],[372.6,237.3],[531.7,237.4],[543.3,237.4],[554.6,237.3],[565.9,237.5],[577.1,236.6],[587.4,236.8],[603.0,237.5],[611.4,237.3],[622.7,237.4],[634.2,237.5],[645.5,237.2],[656.8,237.5],[668.3,237.4],[679.7,237.3],[691.2,237.4],[702.4,237.4],[713.7,237.4],[725.2,237.5],[815.6,237.9],[907.3,237.4],[884.1,238.0],[358.0,243.0],[326.0,247.5],[361.2,248.6],[372.6,248.7],[383.9,248.5],[543.2,248.5],[554.6,248.6],[566.0,248.6],[600.0,248.5],[611.3,248.6],[622.7,248.6],[634.3,248.6],[645.5,248.6],[656.9,248.6],[668.3,248.6],[679.7,248.6],[691.2,248.5],[702.5,248.6],[713.8,248.5],[725.3,248.6],[827.6,248.6],[941.3,248.6],[964.1,248.5],[350.2,250.4],[350.9,260.0],[372.5,260.0],[395.5,260.1],[622.8,260.1],[656.9,260.1],[703.0,257.0],[941.5,260.1],[361.3,260.3],[384.0,260.2],[406.6,260.3],[611.5,260.2],[634.2,260.2],[645.5,260.2],[668.5,260.2],[679.5,260.1],[691.0,260.2],[713.7,260.2],[327.2,271.5],[349.8,271.5],[361.2,271.5],[372.6,271.4],[384.0,271.5],[395.3,271.4],[406.8,271.5],[611.3,271.5],[622.8,271.5],[634.2,271.5],[645.6,271.5],[656.8,271.5],[668.2,271.5],[923.8,272.0],[941.3,271.4],[952.7,271.5],[964.1,271.5],[975.3,271.4],[338.4,271.8],[702.2,272.9],[327.3,282.6],[338.5,282.8],[349.7,282.6],[361.3,282.6],[372.5,282.8],[383.9,282.5],[395.4,282.8],[406.6,282.7],[418.3,282.6],[429.5,282.9],[611.5,282.8],[622.7,282.6],[634.3,282.7],[645.5,282.8],[656.8,282.6],[668.3,282.7],[895.5,283.1],[931.4,282.8],[952.5,282.8],[1009.5,282.8],[924.0,289.0],[679.6,294.3],[691.0,294.2],[1043.5,294.1],[327.1,294.2],[338.2,293.4],[350.1,294.2],[361.3,294.3],[372.5,294.2],[383.9,294.4],[395.4,294.3],[406.6,294.3],[418.2,294.4],[429.5,294.2],[440.6,294.4],[452.3,294.3],[611.5,294.2],[622.7,294.3],[634.3,294.3],[645.5,294.2],[656.8,294.3],[668.3,294.3],[1009.5,294.2],[1020.8,294.4],[1032.4,294.3],[344.0,296.0],[349.0,305.5],[351.4,305.5],[361.2,305.5],[372.5,305.6],[384.0,305.5],[395.2,305.5],[406.8,305.5],[418.2,305.5],[429.5,305.6],[440.8,305.5],[452.3,305.6],[622.7,305.6],[634.2,305.5],[645.6,305.5],[656.8,305.5],[668.2,305.5],[679.8,305.5],[691.2,305.5],[941.2,305.5],[1020.8,305.5],[349.8,316.8],[361.2,316.7],[372.5,316.8],[384.0,316.9],[395.4,316.7],[406.5,316.9],[418.1,316.9],[429.5,316.8],[440.7,316.9],[452.5,316.8],[622.6,316.7],[634.2,316.8],[645.5,316.8],[657.0,316.7],[668.4,316.7],[679.5,316.8],[691.1,316.7],[1020.9,317.0],[338.6,328.3],[349.7,328.4],[361.3,328.4],[372.6,328.4],[384.0,328.5],[395.3,328.4],[406.7,328.4],[418.1,328.5],[429.4,328.3],[440.7,328.4],[611.4,328.4],[622.7,328.4],[634.3,328.3],[645.5,328.2],[656.9,328.5],[668.4,328.4],[679.6,328.3],[691.3,328.4],[725.3,328.4],[975.3,328.4],[986.6,328.4],[998.3,328.4],[1020.8,328.5],[349.7,339.6],[361.3,339.6],[372.5,339.6],[384.0,339.5],[395.3,339.6],[406.7,339.6],[418.2,339.5],[428.7,339.6],[440.8,345.5],[611.4,339.6],[622.8,339.5],[634.2,339.5],[645.6,339.6],[656.8,339.5],[668.3,339.6],[679.7,339.6],[713.7,339.6],[725.2,339.5],[964.2,339.5],[975.4,339.7],[986.8,339.5],[998.2,339.5],[1009.4,339.7],[1020.9,339.5],[1032.3,339.6],[361.2,351.0],[372.5,350.9],[384.0,351.0],[395.4,351.0],[406.6,351.1],[622.9,351.0],[634.3,350.9],[645.5,351.0],[656.9,351.0],[713.6,351.0],[941.4,351.0],[952.5,351.0],[964.1,351.1],[975.5,350.8],[986.6,350.8],[998.2,351.0],[1009.5,350.8],[1020.9,351.1],[1032.4,350.8],[1043.5,351.1],[349.8,362.5],[361.2,362.5],[372.6,362.5],[384.0,362.5],[395.2,362.5],[406.8,362.5],[622.8,362.5],[634.2,362.5],[645.4,362.3],[672.7,361.2],[679.8,362.7],[713.8,362.5],[941.2,362.5],[952.7,362.4],[964.1,362.5],[975.3,362.4],[986.7,362.4],[998.3,362.4],[1009.5,362.5],[1020.8,362.5],[1032.3,362.4],[1043.6,362.4],[349.7,373.6],[372.8,373.8],[383.9,373.6],[401.1,374.2],[622.7,373.6],[634.3,373.6],[645.3,373.8],[941.0,373.8],[964.0,373.5],[975.4,373.7],[986.6,373.6],[998.3,373.6],[1009.5,373.8],[1020.8,373.6],[1032.4,373.7],[1043.6,373.7],[1054.9,373.4],[369.0,378.5],[372.8,385.2],[383.7,384.5],[408.0,385.0],[634.3,385.3],[645.5,385.2],[656.8,385.3],[952.8,385.2],[964.2,385.2],[975.5,385.1],[986.6,385.3],[998.3,385.3],[1009.5,385.2],[1021.0,385.3],[1032.5,385.1],[1041.8,383.8],[393.5,386.1],[1136.1,385.2],[361.0,387.2],[1037.0,393.0],[401.0,391.0],[362.2,396.1],[371.8,396.5],[634.2,396.5],[1009.5,396.6],[1021.0,396.4],[1032.7,395.5],[1137.5,399.0],[361.1,407.9],[372.6,407.7],[349.8,408.4],[1044.2,409.0],[349.8,419.5],[361.3,419.4],[372.5,419.2],[349.7,430.6],[361.3,430.6],[1111.8,430.6],[338.5,442.1],[349.8,442.1],[338.5,453.5],[349.8,453.5],[338.5,464.8],[349.7,464.7]],"orange":[[628.7,60.5],[690.2,73.1],[587.0,85.3],[637.8,86.0],[575.0,93.3],[599.0,93.5],[185.2,102.5],[600.6,110.0],[320.7,116.5],[294.8,123.0],[663.1,126.2],[337.8,127.2],[559.9,128.3],[239.8,130.9],[184.9,137.8],[972.8,138.7],[1012.9,145.2],[198.1,151.3],[304.9,152.4],[265.7,155.7],[955.4,161.5],[670.1,165.9],[815.4,170.7],[318.1,180.9],[746.2,183.0],[932.4,193.5],[73.0,197.0],[258.3,203.9],[801.9,204.9],[953.8,221.0],[889.0,223.9],[825.3,226.4],[582.1,250.2],[337.4,256.6],[899.6,268.6],[687.9,278.1],[908.9,295.9],[328.3,316.5],[424.2,358.0],[660.0,367.6],[937.8,388.2],[348.4,393.5],[387.1,397.9],[1123.9,405.9],[1029.8,409.2]],"white":[[642.5,46.5],[704.5,59.5],[651.8,72.2],[199.0,88.5],[614.5,96.5],[334.5,102.5],[308.1,108.7],[677.0,112.4],[351.5,113.5],[573.5,114.5],[253.5,117.2],[198.5,123.5],[986.5,124.5],[1027.0,131.5],[212.4,137.5],[318.7,138.4],[279.5,141.5],[968.9,149.9],[684.5,151.5],[829.5,156.5],[332.4,167.0],[760.5,169.0],[946.5,179.5],[87.0,183.1],[272.5,189.5],[815.5,191.0],[967.5,207.0],[903.0,210.2],[839.5,212.5],[596.5,236.5],[351.5,242.5],[913.5,254.5],[701.5,264.5],[923.0,282.0],[342.5,302.5],[438.5,343.9],[673.8,353.5],[951.5,374.5],[362.5,379.5],[1063.5,381.5],[401.0,383.9],[1137.5,391.5],[1043.5,395.5]]}};
+  for (const [id, map] of Object.entries(maps)) {
+    const canvas = document.getElementById(id);
+    const ink = canvas.getContext("2d");
+    ink.scale(canvas.width / map.w, canvas.height / map.h);
+    function dots(points, radius, fill) {
+      ink.fillStyle = fill;
+      ink.beginPath();
+      for (const [x, y] of points) {
+        ink.moveTo(x + radius, y);
+        ink.arc(x, y, radius, 0, Math.PI * 2);
+      }
+      ink.fill();
+    }
+    dots(map.gray, 2.5, "#323234");
+    dots(map.orange, 11, "#2f150d");
+    dots(map.orange, 5.6, "#ff6238");
+    ink.fillStyle = "#f7f6f3";
+    for (const [x, y] of map.white) ink.fillRect(x - 5.2, y - 5.2, 10.4, 10.4);
+  }
+</script>
+</body>
+</html>

@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Predictable image delivery</title>
+<meta name="description" content="An original Cloudflare-inspired template using fictional image-delivery measurements.">
+<style>
+  :root {
+    --canvas: #040404;
+    --ink: #f7f6f3;
+    --soft: #acaaa9;
+    --line: #363435;
+    --orange: #ff6238;
+    --blue: #65a8ff;
+    --green: #55e1a6;
+    --purple: #b78af9;
+    --mono: "IBM Plex Mono", "DejaVu Sans Mono", Consolas, monospace;
+  }
+
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--canvas); color: var(--ink); font-family: var(--mono); }
+  h1, h2, h3, p, ol, ul, pre, blockquote, figure { margin: 0; }
+  h1, h2, h3 { font-weight: 400; }
+  :lang(zh) { font-family: "Noto Sans CJK SC", "PingFang SC", "Microsoft YaHei", sans-serif; }
+  [hidden] { display: none !important; }
+  .slide { position: relative; width: 1600px; height: 900px; overflow: hidden; background: var(--canvas); }
+  .slide img.mark { position: absolute; right: 61px; top: 45px; width: 72px; height: 36px; object-fit: contain; }
+  .year { position: absolute; left: 128px; top: 45px; font-size: 34px; line-height: 1; }
+  .chapter { position: absolute; left: 128px; bottom: 53px; font-size: 18px; letter-spacing: .08em; color: #888587; }
+  .credit { position: absolute; left: 128px; bottom: 86px; font-size: 24px; line-height: 1.55; }
+  .content { position: absolute; inset: var(--top, 175px) 128px auto; }
+  .title { font-size: 66px; line-height: 1.16; letter-spacing: -.01em; }
+  .statement { font-size: 123px; line-height: 1.085; letter-spacing: -.025em; }
+  .divider .statement { font-size: 153px; }
+  .subhead { margin-top: 48px; font-size: 32px; line-height: 1.25; color: var(--soft); }
+  .kicker { margin-bottom: 40px; font-size: 27px; }
+  .quote { margin-left: 20px; max-width: 1300px; font-style: italic; font-size: 65px; line-height: 1.33; letter-spacing: -.02em; }
+  .quote .original { display: block; font-size: 96px; font-style: normal; margin-bottom: 52px; }
+  .quote .translation { font-size: 50px; }
+  .attribution { margin: 48px 0 0 20px; font-size: 25px; color: var(--soft); }
+  .caption { font-size: 19px; line-height: 1.35; color: var(--soft); }
+  .note { font-size: 26px; line-height: 1.4; color: var(--soft); }
+  .muted { color: var(--soft); }
+  .orange { --tone: var(--orange); }
+  .blue { --tone: var(--blue); }
+  .green { --tone: var(--green); }
+  .purple { --tone: var(--purple); }
+  .tone { color: var(--tone, var(--ink)); }
+  .body { margin-top: var(--gap, 64px); }
+  .after { margin-top: 24px; }
+
+  .flow-row, .flow { display: flex; align-items: center; }
+  .flow-row + .flow-row { margin-top: 44px; }
+  .flow-row > .label { flex: 0 0 222px; font-size: 23px; }
+  .node {
+    flex: none; width: var(--w, 158px); min-height: var(--h, 87px); padding: 10px 7px;
+    display: grid; place-content: center; border-radius: 7px; text-align: center;
+    border: 1px solid var(--tone, var(--line)); color: var(--tone, var(--ink));
+    font-size: 23px; line-height: 1.1;
+  }
+  .node small { color: var(--soft); font-size: 17px; }
+  .node.dashed { border-style: dashed; color: var(--soft); }
+  .edge { position: relative; flex: 1; min-width: 0; height: 1px; background: var(--tone, #69656a); }
+  .edge::after {
+    content: ""; position: absolute; top: 50%; right: 0; transform: translateY(-50%);
+    border-block: 7px solid transparent; border-left: 11px solid var(--tone, #69656a);
+  }
+  .edge > span {
+    position: absolute; left: 50%; bottom: 8px; width: max-content; max-width: 95%;
+    transform: translateX(-50%); font-size: 18px; text-align: center; color: var(--soft);
+  }
+  .flow .node { flex: 1 1 0; width: auto; min-width: 0; }
+  .flow .edge { flex: 0 0 24px; }
+  .tokens { display: flex; gap: 8px; }
+  .tokens .node { width: auto; min-height: 78px; padding-inline: 17px; }
+
+  .triptych, .timeline, .cards, .metrics { display: grid; grid-template-columns: repeat(var(--cols, 3), minmax(0,1fr)); gap: 24px; }
+  .triptych > div { border-top: 1px solid var(--tone, var(--orange)); padding-top: 22px; }
+  .triptych strong { display: block; font-size: 52px; font-weight: 400; }
+  .triptych h3 { margin-top: 20px; color: var(--tone, var(--orange)); font-size: 36px; }
+  .triptych p { margin-top: 6px; color: var(--soft); font-size: 23px; line-height: 1.2; }
+  .timeline { list-style: none; padding: 0; gap: 0; }
+  .timeline li { border-top: 1px solid var(--line); padding: 33px 24px 0 0; position: relative; }
+  .timeline li:last-child { border-color: transparent; }
+  .timeline li::before {
+    content: ""; position: absolute; left: 0; top: -12px; width: 23px; height: 23px; border-radius: 50%;
+    background: var(--tone, var(--soft));
+  }
+  .timeline time { display: block; font-size: 21px; color: var(--soft); margin-bottom: 10px; }
+  .timeline span { font-size: 28px; line-height: 1.3; }
+
+  .panel {
+    display: flex; flex-direction: column; min-width: 0; min-height: var(--height, 192px);
+    padding: var(--padding, 24px); border: 1px solid var(--tone, var(--line)); border-radius: 8px;
+    background: color-mix(in srgb, var(--tone, #fff) 6%, var(--canvas));
+  }
+  .panel h3 { font-size: var(--panel-title, 27px); line-height: 1.15; color: var(--tone, var(--ink)); }
+  .panel p, .panel ul { margin-top: 12px; font-size: 21px; line-height: 1.34; }
+  .panel .result { margin-top: auto; padding-top: 18px; }
+  .panel.center { justify-content: center; align-items: center; text-align: center; }
+  .panel.center p { margin-top: 6px; }
+  .panel.center h3 { color: var(--ink); }
+  .panel.dashed { border-style: dashed; --tone: #888587; background: transparent; }
+  .panel.dashed h3 { color: var(--soft); font-size: 46px; }
+  .panel.feature { background: #241109; }
+  .panel.flat { background: transparent; }
+  .panel.prompt-card h3 { color: var(--ink); }
+  .panel.result-first .result { margin-top: 14px; padding-top: 0; }
+  .panel.result-first .muted { margin-top: auto; padding-top: 13px; }
+  .underbar { margin-top: 23px; padding-top: 12px; border-top: 1px solid var(--orange); font-size: 25px; color: var(--orange); }
+  .mark-check { color: var(--orange); margin-bottom: 11px; }
+  .legend { display: flex; flex-wrap: wrap; gap: 14px; font-size: 18px; color: var(--soft); }
+  .legend span::before { content: ""; display: inline-block; width: 10px; height: 10px; margin-right: 8px; background: var(--tone, var(--soft)); }
+
+  .metrics strong { display: block; font-size: var(--measure, 67px); font-weight: 400; line-height: 1.1; }
+  .metrics p { margin-top: 11px; font-size: 21px; line-height: 1.25; color: var(--soft); }
+  .bar-row { display: grid; grid-template-columns: 242px 1fr 148px; gap: 24px; align-items: center; }
+  .bar-row + .bar-row { margin-top: 23px; }
+  .bar-row .label, .bar-row .value { font-size: 25px; }
+  .track { position: relative; display: flex; align-items: stretch; gap: 3px; height: var(--bar-height, 36px); }
+  .track .value { position: absolute; left: calc(var(--end) + 15px); top: 50%; transform: translateY(-50%); white-space: nowrap; }
+  .wide-labels .bar-row { grid-template-columns: 288px 1fr 80px; }
+  .segment { flex: 0 0 var(--size); min-width: 0; background: var(--tone, #565458); }
+  .columns { display: grid; grid-template-columns: repeat(var(--cols, 5), minmax(0,1fr)); gap: 22px; padding: 0; list-style: none; }
+  .column-mark { position: relative; display: flex; align-items: end; height: 333px; margin-top: 52px; }
+  .column-mark .segment { flex-basis: auto; width: 49%; height: var(--size); min-height: 3px; }
+  .column-mark span { position: absolute; bottom: max(calc(var(--size) + 12px), 14px); left: 0; font-size: 34px; }
+  .column-name { display: block; margin-top: 11px; font-size: 23px; }
+  .column-note { display: block; margin-top: 4px; font-size: 18px; color: var(--soft); }
+
+  .code-panel { background: #101010; border: 1px solid var(--line); border-radius: 8px; padding: 24px 31px; }
+  pre { font: inherit; font-size: 21px; line-height: 1.46; white-space: pre-wrap; overflow-wrap: anywhere; }
+  code { font: inherit; }
+  .code-string { color: var(--green); }
+  .code-comment { color: #a09c9e; }
+  .prompt { border: 1px solid var(--orange); border-radius: 7px; padding: 22px 28px; font-size: 31px; line-height: 1.22; }
+
+  .traces { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  .trace-panel { border: 1px solid var(--line); border-radius: 9px; padding: 22px 24px; }
+  .trace-panel h3 { color: var(--tone, var(--ink)); font-size: 30px; }
+  .trace-panel > .caption { margin-top: 7px; }
+  .trace-panel .metrics { --cols: 4; --measure: 33px; gap: 11px; margin-top: 21px; }
+  .trace-panel .metrics p { margin-top: 5px; font-size: 17px; }
+  .trace-chart { display: grid; gap: 10px; margin-top: 22px; }
+  .trace-row { display: grid; grid-template-columns: 180px 1fr; gap: 12px; align-items: center; font-size: 17px; }
+  .trace-track { height: 15px; position: relative; background: #141313; }
+  .trace-track i { position: absolute; top: 0; height: 100%; left: var(--start); width: max(var(--size), 2px); background: var(--tone); }
+  .trace-axis { display: flex; justify-content: space-between; margin-left: 192px; padding-top: 5px; border-top: 1px solid var(--line); font-size: 15px; color: var(--soft); }
+  .trace-result { margin-top: 22px; padding-top: 14px; border-top: 1px solid var(--line); font-size: 18px; line-height: 1.35; }
+  .demo .content { inset-inline: 48px; }
+  .demo .title { font-size: 37px; line-height: 1.1; }
+  .demo .prompt { padding-block: 15px; font-size: 23px; }
+  .demo .trace-chart { gap: 7px; }
+  .demo .legend { gap: 18px; }
+
+  .dot-map { display: block; width: 1080px; height: 442px; }
+  .presenting body { display: grid; grid-template-rows: minmax(0,1fr) auto; height: 100vh; height: 100dvh; overflow: hidden; }
+  .presenting main { position: relative; overflow: hidden; }
+  .presenting #slides { position: absolute; top: 50%; left: 50%; width: 1600px; height: 900px; transform: translate(-50%,-50%) scale(var(--scale, 1)); }
+  #controls { display: flex; justify-content: center; align-items: center; gap: 12px; padding: 7px; font-size: 13px; }
+  #controls button { background: #141313; color: var(--ink); border: 1px solid #555154; border-radius: 5px; padding: 7px 10px; font: inherit; cursor: pointer; }
+  #controls button:disabled { opacity: .48; cursor: default; }
+  #controls button:focus-visible { outline: 2px solid var(--orange); outline-offset: 2px; }
+  #position { min-width: 60px; text-align: center; }
+  :fullscreen body { grid-template-rows: minmax(0,1fr); }
+  :fullscreen #controls { display: none; }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .presenting .slide:not([hidden]) [data-reveal] { animation: enter .28s ease-out var(--delay, 60ms) both; }
+    @keyframes enter { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+  }
+
+  @page { size: 1600px 900px; margin: 0; }
+  @media print {
+    html, .presenting body, body { display: block; height: auto; overflow: visible; }
+    .presenting main, .presenting #slides { position: static; height: auto; transform: none; overflow: visible; }
+    #controls { display: none; }
+    .slide, .slide[hidden] { display: block !important; break-after: page; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+    .slide:last-child { break-after: auto; }
+    [data-reveal] { animation: none !important; }
+  }
+</style>
+</head>
+<body>
+<main id="viewport" aria-label="Presentation">
+<div id="slides">
+<section class="slide " id="cover" aria-labelledby="cover-title">
+<div class="content" style="--top:245px"><h1 class="statement" id="cover-title">Predictable<br>image <span class="tone orange">delivery</span></h1></div>
+<p class="credit">Northline Engineering<br><span class="muted">Fictional architecture review · illustrative measurements</span></p></section>
+
+<section class="slide" id="principle" aria-label="Quotation by Northline design principle">
+<div class="content" style="--top:262px"><blockquote class="quote">“The second request should<br>do less work than the first.”</blockquote><p class="attribution">– Northline design principle</p></div>
+</section>
+
+<section class="slide " id="problem" aria-labelledby="problem-title">
+<div class="content" style="--top:183px"><h2 class="title" id="problem-title">Every resize takes<br>the <span class="tone orange">long route</span></h2>
+<div class="body" data-reveal style="--gap:68px"><div class="flow-row"><p class="label tone ">Before</p><div class="node  " style="--w:158px"><span>viewer</span></div><div class="edge " aria-hidden="true"><span>every size</span></div><div class="node orange " style="--w:190px"><span>renderer</span></div><div class="edge " aria-hidden="true"><span>read original</span></div><div class="node  " style="--w:196px"><span>object store</span></div></div><div class="flow-row"><p class="label tone orange">After</p><div class="node  " style="--w:158px"><span>viewer</span></div><div class="edge orange" aria-hidden="true"></div><div class="node orange " style="--w:190px"><span>edge cache</span></div><div class="edge " aria-hidden="true"><span>on a miss</span></div><div class="node  dashed" style="--w:196px"><span>renderer</span></div></div><p class="note after">A stable size key lets the edge reuse the result.</p></div></div>
+<footer class="chapter">IMAGE DELIVERY</footer>
+</section>
+
+<section class="slide " id="rollout" aria-labelledby="rollout-title">
+<div class="content" style="--top:205px"><h2 class="title" id="rollout-title">Build the cache<br>in three passes</h2>
+<div class="body" data-reveal style="--gap:73px"><div class="triptych orange"><div><strong>01</strong><h3>Normalize</h3><p>Canonical sizes and source versions</p></div><div><strong>02</strong><h3>Reuse</h3><p>One cached result per variant</p></div><div><strong>03</strong><h3>Observe</h3><p>Separate hit latency from render latency</p></div></div></div></div>
+<footer class="chapter">IMAGE DELIVERY</footer>
+</section>
+
+<section class="slide " id="roles" aria-labelledby="roles-title">
+<div class="content" style="--top:200px"><h2 class="title" id="roles-title">Give each step<br>a <span class="tone orange">small job</span></h2>
+<div class="body" data-reveal style="--gap:75px"><div class="cards" style="--cols:3;--height:215px;--padding:24px;--panel-title:31px">
+<article class="panel blue "><h3>Choose</h3><p class="muted">Match the request to a supported size.</p><p class="result"><span class="tone blue">size → 640 px</span></p></article>
+<article class="panel green "><h3>Read</h3><p class="muted">Extract dimensions and source version.</p><p class="result"><span class="tone green">version → v24</span></p></article>
+<article class="panel purple "><h3>Generate</h3><p class="muted">Render the missing variant once.</p><p class="result"><span class="tone purple">output → AVIF</span></p></article>
+</div></div></div>
+<footer class="chapter">IMAGE DELIVERY</footer>
+</section>
+
+<section class="slide " id="cache-key" aria-labelledby="cache-key-title">
+<div class="content" style="--top:128px"><h2 class="title" id="cache-key-title">The cache key is<br><span class="tone green">copyable</span></h2>
+<div class="body" data-reveal style="--gap:53px"><div class="code-panel"><pre><code>const variant = {
+  source: <span class="code-string">&quot;catalog/blue-chair&quot;</span>,
+  version: <span class="code-string">&quot;v24&quot;</span>,
+  width: 640,
+  format: <span class="code-string">&quot;avif&quot;</span>,
+}
+
+const key = variantKey(variant)
+<span class="code-comment">// catalog/blue-chair/v24/640.avif</span></code></pre></div><p class="caption after">Use stable source versions so an edit produces a new cache key.</p></div></div>
+<footer class="chapter">IMAGE DELIVERY</footer>
+</section>
+
+<section class="slide divider" id="protocol" aria-labelledby="protocol-title">
+<div class="content" style="--top:244px"><h2 class="statement" id="protocol-title">One region<span class="tone orange">.</span></h2><p class="subhead">Record arrival, lookup, render, and delivery.</p></div>
+</section>
+
+<section class="slide " id="pilot" aria-labelledby="pilot-title">
+<div class="content" style="--top:225px"><h2 class="title" id="pilot-title">Measure each form of work</h2>
+<div class="body" data-reveal style="--gap:114px"><ol class="timeline" style="--cols:4"><li class=""><time>Mon</time><span>Replay source traffic</span></li><li class="orange"><time>Tue</time><span>Normalize variant keys</span></li><li class="orange"><time>Wed</time><span>Enable regional cache</span></li><li class="blue"><time>Thu</time><span><span class="tone blue">review traces</span></span></li></ol><p class="note after">Milestone spacing represents sequence.</p></div></div>
+<footer class="chapter">REGIONAL PILOT</footer>
+</section>
+
+<section class="slide " id="latency" aria-labelledby="latency-title">
+<div class="content" style="--top:151px"><h2 class="title" id="latency-title">The cached path<br>takes <span class="tone blue">45 ms</span></h2>
+<div class="body" data-reveal style="--gap:72px"><div class="bar-row"><p class="label tone ">Render path</p><div class="track" style="--bar-height:48px"><div class="segment orange" style="--size:18.18%" aria-hidden="true"></div><div class="segment purple" style="--size:62.12%" aria-hidden="true"></div><div class="segment green" style="--size:10.61%" aria-hidden="true"></div></div><p class="value">300 ms</p></div>
+<div class="bar-row"><p class="label tone blue">Cached path</p><div class="track" style="--bar-height:48px"><div class="segment orange" style="--size:6.061%" aria-hidden="true"></div><div class="segment blue" style="--size:7.576%" aria-hidden="true"></div></div><p class="value">45 ms</p></div><div class="after" style="margin-top:56px"><div class="metrics" style="--cols:2;--measure:74px"><div><strong>6.7×</strong><p>speedup in this illustrative trace</p></div><div><strong>255 ms</strong><p>saved on the cached request</p></div></div></div><div class="legend after"><span class="orange">network</span><span class="blue">cache read</span><span class="purple">render</span><span class="green">store</span></div></div></div>
+<footer class="chapter">REGIONAL PILOT</footer>
+</section>
+
+<section class="slide " id="trace" aria-labelledby="trace-title">
+<div class="content" style="--top:205px"><h2 class="title" id="trace-title">Two requests, one time scale</h2>
+<div class="body" data-reveal style="--gap:74px"><div class="traces"><article class="trace-panel purple"><h3>Render a new variant</h3><p class="caption">cache miss · synthetic trace</p><div class="metrics" style="--cols:4;--measure:32px"><div><strong>0.30s</strong><p>elapsed</p></div><div><strong>1</strong><p>renders</p></div><div><strong>640</strong><p>width px</p></div><div><strong>AVIF</strong><p>format</p></div></div><div class="trace-chart"><div class="trace-row"><span>Fetch source</span><div class="trace-track" aria-hidden="true"><i class="orange" style="--start:0%;--size:20%"></i></div></div><div class="trace-row"><span>Render AVIF</span><div class="trace-track" aria-hidden="true"><i class="purple" style="--start:20%;--size:68.33%"></i></div></div><div class="trace-row"><span>Store variant</span><div class="trace-track" aria-hidden="true"><i class="green" style="--start:88.33%;--size:11.67%"></i></div></div></div><div class="trace-axis"><span>0s</span><span>0.1s</span><span>0.2s</span><span>0.3s</span></div><p class="trace-result">A new version or size produces one new variant.</p></article><article class="trace-panel blue"><h3>Reuse a cached variant</h3><p class="caption">cache hit · synthetic trace</p><div class="metrics" style="--cols:4;--measure:32px"><div><strong>0.045s</strong><p>elapsed</p></div><div><strong>0</strong><p>renders</p></div><div><strong>640</strong><p>width px</p></div><div><strong>AVIF</strong><p>format</p></div></div><div class="trace-chart"><div class="trace-row"><span>Route to edge</span><div class="trace-track" aria-hidden="true"><i class="orange" style="--start:0%;--size:6.667%"></i></div></div><div class="trace-row"><span>Read variant</span><div class="trace-track" aria-hidden="true"><i class="blue" style="--start:6.667%;--size:8.333%"></i></div></div></div><div class="trace-axis"><span>0s</span><span>0.1s</span><span>0.2s</span><span>0.3s</span></div><p class="trace-result">The stored variant is sent directly to the viewer.</p></article></div></div></div>
+<footer class="chapter">REGIONAL PILOT</footer>
+</section>
+
+<section class="slide divider" id="close" aria-labelledby="close-title">
+<div class="content" style="--top:242px"><h2 class="statement" id="close-title">Reuse first<span class="tone orange">.</span></h2><p class="subhead">Expand when the cache hit rate and error budget hold.</p></div>
+</section>
+</div>
+</main>
+<nav id="controls" aria-label="Slide controls" hidden>
+  <button id="previous" type="button" title="Left arrow">Previous</button>
+  <output id="position" aria-live="polite"></output>
+  <button id="next" type="button" title="Right arrow or Space">Next</button>
+  <button id="fullscreen" type="button" title="F">Fullscreen</button>
+</nav>
+<script>
+  const viewport = document.querySelector("#viewport");
+  const stage = document.querySelector("#slides");
+  const slides = Array.from(stage.querySelectorAll(".slide"));
+  const controls = document.querySelector("#controls");
+  const previous = document.querySelector("#previous");
+  const next = document.querySelector("#next");
+  const fullscreen = document.querySelector("#fullscreen");
+  const position = document.querySelector("#position");
+  let current = 0;
+
+  function showSlide(index) {
+    current = Math.max(0, Math.min(index, slides.length - 1));
+    slides.forEach((slide, number) => { slide.hidden = number !== current; });
+    position.textContent = (current + 1) + " / " + slides.length;
+    previous.disabled = current === 0;
+    next.disabled = current === slides.length - 1;
+  }
+
+  function fitStage() {
+    const scale = Math.min(viewport.clientWidth / stage.offsetWidth, viewport.clientHeight / stage.offsetHeight);
+    stage.style.setProperty("--scale", scale);
+  }
+
+  function toggleFullscreen() {
+    const transition = document.fullscreenElement
+      ? document.exitFullscreen()
+      : document.documentElement.requestFullscreen();
+    transition.catch(() => {});
+  }
+
+  document.documentElement.classList.add("presenting");
+  controls.hidden = false;
+  fullscreen.hidden = !document.fullscreenEnabled;
+  showSlide(0);
+  fitStage();
+  new ResizeObserver(fitStage).observe(viewport);
+  previous.addEventListener("click", () => showSlide(current - 1));
+  next.addEventListener("click", () => showSlide(current + 1));
+  fullscreen.addEventListener("click", toggleFullscreen);
+
+  document.addEventListener("keydown", event => {
+    if (event.ctrlKey || event.metaKey || event.altKey || event.defaultPrevented) return;
+    if (event.target.closest("input, textarea, select, [contenteditable]")) return;
+    const key = event.key.toLowerCase();
+    if (key === " " && event.target.closest("a, button")) return;
+    switch (key) {
+      case "arrowright":
+      case "pagedown":
+      case " ": showSlide(current + 1); break;
+      case "arrowleft":
+      case "pageup": showSlide(current - 1); break;
+      case "home": showSlide(0); break;
+      case "end": showSlide(slides.length - 1); break;
+      case "f": if (document.fullscreenEnabled) toggleFullscreen(); break;
+      default: return;
+    }
+    event.preventDefault();
+  });
+</script>
+
+</body>
+</html>
