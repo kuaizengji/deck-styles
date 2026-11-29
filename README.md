@@ -1,4 +1,4 @@
-# Enterprise Slides Skills
+# Deck Styles
 
 A collection of independently installable presentation styles. Each skill includes an offline HTML starter and a layout reference.
 
@@ -7,14 +7,21 @@ A collection of independently installable presentation styles. Each skill includ
 | Cloudflare-inspired | [cloudflare-html-slides](skills/cloudflare-html-slides/SKILL.md) | [11-slide example and template](skills/cloudflare-html-slides/assets/deck.html) |
 | Glean-inspired | [glean-html-slides](skills/glean-html-slides/SKILL.md) | [12-slide example and template](skills/glean-html-slides/assets/deck.html) |
 | Palantir-inspired | [palantir-html-slides](SKILL.md) | [Animated slide template](assets/deck.html) |
+| Poteto-inspired | [poteto-html-slides](skills/poteto-html-slides/SKILL.md) | [11-slide example and template](skills/poteto-html-slides/assets/deck.html) |
 
 ## Install and use
 
-For Cloudflare or Glean, copy the corresponding full folder from `skills/` into your Codex skills directory (typically `~/.codex/skills/`). Invoke `$cloudflare-html-slides` or `$glean-html-slides` with your outline and, if available, the measurements and branding you want on the slides. Download a starter and open it in a browser to preview the style. Use the arrow keys or Space to turn pages and **F** for fullscreen.
+Copy the corresponding full folder from `skills/` into your Codex skills directory (typically `~/.codex/skills/`). Invoke it by the skill name in the table, prefixed with `$`, and include your outline, measurements, or branding. Download a starter and open it in a browser to preview the style. Use the arrow keys or Space to turn pages and **F** for fullscreen.
 
 The repository root remains the Palantir skill entry point and supports existing root-based installs. For other styles, put each skill in its own `skills/<style>-html-slides/` folder with its `SKILL.md`, assets, and references. Use repository-relative links when adding a style to the table.
 
-An independent open-source project inspired by public presentations. The styles have no affiliation with Cloudflare, Glean, or Palantir.
+An independent open-source collection inspired by public presentations.
+
+## Poteto-style technical slides
+
+[![Six slides from the original bike co-op example](examples/poteto-preview.webp)](skills/poteto-html-slides/assets/deck.html)
+
+Lauren Tan’s *All Code Is Slop (Except Mine)* pairs marker typography and lightly drawn technical figures with illustrated interludes and real evidence. The [original bike co-op example](skills/poteto-html-slides/assets/deck.html) includes an embedded marker font, editable HTML and Canvas diagrams, two generated illustrations, and a credited workshop photograph. [Official talk](https://ai.engineer/talks/O_zcc6Xl12g-all-code-is-slop-except-mine) · [Media guide and asset credits](skills/poteto-html-slides/references/media.md)
 
 ## Cloudflare reference deck
 
@@ -57,4 +64,4 @@ To add a brand, put an `<img class="deck-logo" ...>` inside `<template id="deck-
 
 See a [custom palette, logo, and manual-reveal example](examples/branded-manual.html).
 
-MIT licensed.
+Repository source is MIT licensed. Third-party assets carry the licenses listed in their credits.
