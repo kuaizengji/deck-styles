@@ -31,3 +31,9 @@ Keep one strong visual per page. A title can sit around 75–100 px from the lef
 | Data chart | Direct labels, fine axes, and hollow or lightly filled marks. Keep a shared baseline and map the exact data to height before applying any visual treatment. |
 | Evidence image | Native photograph or screenshot, title and notes typeset outside the frame, and only enough annotation to identify the relevant part |
 | Illustrated chapter | Edge-to-edge raster illustration with a quiet title area and separately typeset text. Keep the image itself free of the final title. |
+
+## Choose the layout from the idea
+
+Ask what the audience should see first and where their eye should go next. A single question can take the whole page. Show a branching decision on one connected path. For a before-and-after comparison, align the same object or scale in both states so the change is easy to spot. For a screenshot, crop to the action and put the annotation beside the control it describes.
+
+Scan adjacent slides in Slide Sorter or thumbnail view. Repeated picture-left, text-right splits and rows of four numbered cards can make unrelated ideas look identical. Keep a split when the two sides invite a comparison. Use numbers when the order matters. When neither carries meaning, promote the diagram, quotation, or image to the main composition. Keep the same geometry across successive slides when the audience needs to track a change.

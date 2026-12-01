@@ -1,11 +1,15 @@
 ---
 name: poteto-html-slides
-description: Create or revise informal technical slides inspired by Lauren Tan (@poteto), the Grok Bot “All Code Is Slop” talk, or requests for poteto 风格幻灯片. Use for whiteboard typography, code-drawn sketches, illustrated avatars, and documentary images in one deck.
+description: Create or revise marker-lettered technical presentations inspired by Lauren Tan (@poteto), including requests for Poteto or Potato 风格幻灯片. Use for offline HTML slides or editable PowerPoint (.pptx) with whiteboard sketches, charts, and documentary images.
 ---
 
-# Poteto-inspired HTML slides
+# Poteto-inspired slides
 
-1. Outline a spoken sequence. Alternate a short statement, a diagram or real example, and the takeaway. Read [the visual system](references/layout.md) for type, spacing, color roles, and layout patterns.
-2. Copy [the offline talk reconstruction](assets/deck.html) as a starting point. Set the title and language, then replace the example sections, credits, and media with those for the new talk. Write titles, captions, labels, and code as editable text. Draw figures, arrows, highlight strokes, and chart marks in HTML/CSS or Canvas from the source geometry and data.
-3. Follow [the media guide](references/media.md) whenever a slide needs an avatar, illustrated transition, photograph, screenshot, or quotation. Generate character and scene artwork as separate image assets. Use genuine, attributable sources for documentary images. Place any title or explanation above the image as live text.
-4. Preview every slide with its embedded font. Check letterforms and line lengths, chart values and units, paths between nodes, and image labels and credits. Open the finished HTML offline and verify page turns, fullscreen, and reduced-motion behavior. Use the same visual rules when the user requests a different delivery format.
+Start with the sentence the audience should remember. Sketch the relationship that makes it clear. A question can fill the canvas, a process can follow a path, and a comparison can share an axis. Choose a composition for each beat using [the visual system](references/layout.md).
+
+## Choose the requested format
+
+- **Editable PowerPoint (.pptx).** Open a copy of the [three-slide PowerPoint starter](assets/starter.pptx). It includes a question, an annotated diagram, and a chart with editable data. Pick the slide that fits the next point, or start from a blank canvas. Follow the [PowerPoint guide](references/powerpoint.md) for shapes, notes, fonts, and playback checks.
+- **Offline HTML.** Copy the [36-slide talk reconstruction](assets/deck.html). Set the language and title, then replace the example slides, credits, and media. Keep headings and labels as live text. Draw figures and chart marks in HTML, CSS, or Canvas. Open the deck offline and check navigation, fullscreen, and reduced motion.
+
+Use the [media guide](references/media.md) for illustrations, documentary screenshots, photographs, and quotations. Keep artwork and its caption separate so each can be updated. Preview the full sequence at presentation size, checking line breaks, labels, and the path the audience is meant to follow.
