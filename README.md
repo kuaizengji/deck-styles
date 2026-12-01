@@ -1,17 +1,17 @@
 # Deck Styles
 
-A collection of independently installable presentation styles. Each skill includes an offline HTML starter and a layout reference.
+A collection of independently installable presentation styles. Each skill includes an offline HTML starter and a layout reference. The Poteto style also includes an editable PowerPoint starter.
 
 | Style | Skill | Starter |
 | --- | --- | --- |
 | Cloudflare-inspired | [cloudflare-html-slides](skills/cloudflare-html-slides/SKILL.md) | [11-slide example and template](skills/cloudflare-html-slides/assets/deck.html) |
 | Glean-inspired | [glean-html-slides](skills/glean-html-slides/SKILL.md) | [12-slide example and template](skills/glean-html-slides/assets/deck.html) |
 | Palantir-inspired | [palantir-html-slides](SKILL.md) | [Animated slide template](assets/deck.html) |
-| Poteto-inspired | [poteto-html-slides](skills/poteto-html-slides/SKILL.md) | [36-slide talk reconstruction](skills/poteto-html-slides/assets/deck.html) |
+| Poteto-inspired | [poteto-html-slides](skills/poteto-html-slides/SKILL.md) | [36-slide HTML reconstruction](skills/poteto-html-slides/assets/deck.html) · [Editable PowerPoint starter](skills/poteto-html-slides/assets/starter.pptx) |
 
 ## Install and use
 
-Copy the corresponding full folder from `skills/` into your Codex skills directory (typically `~/.codex/skills/`). Invoke it by the skill name in the table, prefixed with `$`, and include your outline, measurements, or branding. Download a starter and open it in a browser to preview the style. Use the arrow keys or Space to turn pages and **F** for fullscreen.
+Copy the corresponding full folder from `skills/` into your Codex skills directory (typically `~/.codex/skills/`). Invoke it by the skill name in the table, prefixed with `$`, and include your outline, measurements, or branding. Download an HTML starter and open it in a browser to preview the style. Use the arrow keys or Space to turn pages and **F** for fullscreen.
 
 The repository root remains the Palantir skill entry point and supports existing root-based installs. For other styles, put each skill in its own `skills/<style>-html-slides/` folder with its `SKILL.md`, assets, and references. Use repository-relative links when adding a style to the table.
 
@@ -22,6 +22,10 @@ An independent open-source collection inspired by public presentations.
 [![Six slides from the Poteto talk reconstruction](examples/poteto-preview.webp)](skills/poteto-html-slides/assets/deck.html)
 
 The [36-slide HTML example](skills/poteto-html-slides/assets/deck.html) reconstructs the supplied frames from Lauren Tan’s *All Code Is Slop (Except Mine)*. Text, charts, and hand-drawn technical diagrams use HTML and Canvas. The original artwork and documentary screen captures are embedded as images. Download the HTML and open it offline. [Official talk](https://ai.engineer/talks/O_zcc6Xl12g-all-code-is-slop-except-mine) · [Media and reconstruction notes](skills/poteto-html-slides/references/media.md)
+
+[![Three PowerPoint layouts: a handwritten question, an annotated ticket diagram, and a queue chart](examples/poteto-powerpoint-preview.webp)](skills/poteto-html-slides/assets/starter.pptx)
+
+For PowerPoint, download the [three-slide PPTX starter](skills/poteto-html-slides/assets/starter.pptx). It follows an original help-desk example from an opening question through a ticket diagram to an editable chart. The [PowerPoint guide](skills/poteto-html-slides/references/powerpoint.md) shows how to reuse each slide.
 
 ## Cloudflare reference deck
 
