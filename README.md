@@ -1,5 +1,7 @@
 # Deck Styles
 
+**English** · [简体中文](README.zh-CN.md)
+
 A collection of independently installable presentation styles. Each skill includes an offline HTML starter and a layout reference. The Poteto style also includes an editable PowerPoint starter.
 
 | Style and background | Presenter and reference | Skill | Starter |
