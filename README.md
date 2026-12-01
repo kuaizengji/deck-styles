@@ -2,12 +2,12 @@
 
 A collection of independently installable presentation styles. Each skill includes an offline HTML starter and a layout reference. The Poteto style also includes an editable PowerPoint starter.
 
-| Style | Skill | Starter |
-| --- | --- | --- |
-| Cloudflare-inspired | [cloudflare-html-slides](skills/cloudflare-html-slides/SKILL.md) | [11-slide example and template](skills/cloudflare-html-slides/assets/deck.html) |
-| Glean-inspired | [glean-html-slides](skills/glean-html-slides/SKILL.md) | [12-slide example and template](skills/glean-html-slides/assets/deck.html) |
-| Palantir-inspired | [palantir-html-slides](SKILL.md) | [Animated slide template](assets/deck.html) |
-| Poteto-inspired | [poteto-html-slides](skills/poteto-html-slides/SKILL.md) | [36-slide HTML reconstruction](skills/poteto-html-slides/assets/deck.html) · [Editable PowerPoint starter](skills/poteto-html-slides/assets/starter.pptx) |
+| Style and background | Presenter and reference | Skill | Starter |
+| --- | --- | --- | --- |
+| [Cloudflare-inspired](https://www.cloudflare.com/about-overview/)<br>Global internet infrastructure for web performance, security, and application development. | **Michelle Chen**, group product manager for Cloudflare’s AI platform.<br>[*Cloudflare is a neolab*](https://ai.engineer/code/2026/talks/michelle-chen) | [cloudflare-html-slides](skills/cloudflare-html-slides/SKILL.md) | [11-slide example and template](skills/cloudflare-html-slides/assets/deck.html) |
+| [Glean-inspired](https://www.glean.com/about)<br>Enterprise search and AI assistants that use company knowledge. | **Chinmay Goyal**, software engineer on Glean Assistant.<br>[*Beyond Generation: Fast, Structured AI Decisions with Jev at Glean*](https://ai.engineer/code/2026/talks/chinmay-goyal) | [glean-html-slides](skills/glean-html-slides/SKILL.md) | [12-slide example and template](skills/glean-html-slides/assets/deck.html) |
+| [Palantir-inspired](https://www.palantir.com/about)<br>Data integration, analytics, and AI software for businesses and governments. | **Alex Karp**, Palantir co-founder and CEO, speaks on the [Q3 2026 earnings call](https://www.youtube.com/watch?v=LUjkWDaubhg). The reconstruction follows the graphics in [independent YouTube creator David Carbutt’s video](https://www.youtube.com/watch?v=ofmTLI86w6Y), which excerpts the call. | [palantir-html-slides](SKILL.md) | [Animated slide template](assets/deck.html) |
+| **Poteto-inspired**<br>A personal slide style named for the presenter’s online handle, [@poteto](https://github.com/poteto). | **Lauren Tan**, principal engineer working on Grok Bot at SpaceX Super Intelligence, SpaceX’s AI division.<br>[*All Code Is Slop (Except Mine)*](https://ai.engineer/talks/O_zcc6Xl12g-all-code-is-slop-except-mine) | [poteto-html-slides](skills/poteto-html-slides/SKILL.md) | [36-slide HTML reconstruction](skills/poteto-html-slides/assets/deck.html) · [Editable PowerPoint starter](skills/poteto-html-slides/assets/starter.pptx) |
 
 ## Install and use
 
